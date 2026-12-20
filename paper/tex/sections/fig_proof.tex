@@ -1,0 +1,37 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group name=proof, group size=3 by 1, horizontal sep=1.9cm},
+  width=0.37\textwidth, axis equal image, ticks=none, axis line style={thin},
+  title style={font=\small, text depth=0.25em},
+]
+\nextgroupplot[title={$z$-plane}, xmin=-0.62, xmax=1.3, ymin=-0.96, ymax=0.96, axis background/.style={fill=blue!12}]
+\addplot[draw=black, thick, fill=black!30] table[x=re, y=im] {figures/data_proof_v0.10/proof_boundary_v.dat} -- cycle;
+\addplot[thin, black] table[x=re, y=im] {figures/data_proof_v0.10/proof_boundary_image.dat};
+\addplot[only marks, mark=*, mark size=1.3pt, black] coordinates {(0,0) (1,0)};
+\node[font=\footnotesize, anchor=north east, inner sep=2pt] at (axis cs:0,0) {$0$};
+\node[font=\footnotesize, anchor=west, inner sep=3pt] at (axis cs:1,0) {$\zeta_m$};
+\node[font=\footnotesize] at (axis cs:0.22,0.17) {$V$};
+\node[font=\footnotesize] at (axis cs:0.2,0.66) {$F(\D)$};
+\nextgroupplot[title={$x$-plane}, xmin=-2.6, xmax=3.7, ymin=-3.15, ymax=3.15, axis background/.style={fill=black!30}]
+\addplot[draw=black, thick, fill=blue!12] table[x=re, y=im] {figures/data_proof_v0.10/proof_boundary_e.dat} -- cycle;
+\addplot[only marks, mark=*, mark size=1.3pt, black] coordinates {(0,0) (-1,0)};
+\node[font=\footnotesize, anchor=north west, inner sep=2pt] at (axis cs:0,0) {$0$};
+\node[font=\footnotesize, anchor=north, inner sep=3pt] at (axis cs:-1,0) {$-1$};
+\node[font=\footnotesize] at (axis cs:1.3,1.2) {$E_y$};
+\nextgroupplot[title={unit disc}, xmin=-1.25, xmax=1.25, ymin=-1.25, ymax=1.25]
+\addplot[draw=black, thick, fill=blue!12] table[x=re, y=im] {figures/data_proof_v0.10/proof_unit_circle.dat} -- cycle;
+\addplot[thin, black, dashed] table[x=re, y=im] {figures/data_proof_v0.10/proof_level_circle.dat};
+\addplot[only marks, mark=*, mark size=1.3pt, black] coordinates {(0,0)};
+\addplot[only marks, mark=*, mark size=1.3pt, black] table[x=re, y=im] {figures/data_proof_v0.10/proof_xi.dat};
+\node[font=\footnotesize, anchor=north west, inner sep=2pt] at (axis cs:0,0) {$0$};
+\node[font=\footnotesize, anchor=north, inner sep=3pt] at (axis cs:-0.4756,0) {$\xi$};
+\node[font=\footnotesize] at (axis cs:0,0.45) {radius $y^{1/d}$};
+\end{groupplot}
+\draw[-stealth, thick] ([xshift=4pt]proof c1r1.east) -- node[above, font=\footnotesize] {$x=-\zeta_m/z$} ([xshift=-4pt]proof c2r1.west);
+\draw[-stealth, thick] ([xshift=-4pt]proof c3r1.west) -- node[above, font=\footnotesize] {$f$} ([xshift=4pt]proof c2r1.east);
+\end{tikzpicture}
+\caption{The construction in the proof of Theorem~\ref{thm:upper}, drawn to scale for $p(z)=2z-z^2$ (so $d=2$ and $\zeta_m=1$) and $y=0.8$. Left: the domain $V=F(\D_y)$ (dark gray) lies in $F(\D)$, the domain inside the thin curve; the critical point $\zeta_m$ is not in $F(\D)$ (here it lies on its boundary). Middle: in the coordinate $x=-\zeta_m/z$, the complement of $\overline V$ becomes the bounded Jordan domain $E_y$, which contains $0$ and $-1$, the images of $\infty$ and of $\zeta_m$. Right: a conformal map $f$ of the unit disc onto $E_y$ with $f(0)=0$ takes a point $\xi$ to $-1$. The point $\xi$ lies in the closed disc of radius $y^{1/d}$ about $0$ (dashed circle). Dark gray marks $V$ and its image $x(V)$; pale shading marks the complement of $\overline V$, its image $E_y$, and the unit disc.}
+\label{fig:proof}
+\end{figure}

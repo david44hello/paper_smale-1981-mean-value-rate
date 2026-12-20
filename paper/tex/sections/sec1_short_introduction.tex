@@ -1,0 +1,84 @@
+
+\section{Introduction}
+
+Let $p$ be a complex polynomial of degree $d\ge2$ with $p(0)=0$ and $p'(0)\ne0$. A \emph{critical point} of $p$ is a zero of $p'$, and a \emph{critical value} of $p$ is its value at a critical point. Put
+\[
+S(p)\ :=\ \min_{p'(c)=0}\left|\frac{p(c)}{c\,p'(0)}\right| .
+\]
+\input{sections/fig_tldr_unified}
+\input{sections/fig_bounds}
+Smale's mean value theorem \cite[Theorem, p.~33]{Smale1981} says that $S(p)\le4$ for every such $p$. For each $d\ge2$ let
+\[
+K(d)\ :=\ \sup\{S(p):\ \deg p=d\},
+\]
+the best constant in Smale's theorem for polynomials of degree $d$. Fields Medalist Stephen Smale proved $K(d)\le 4$ in 1981 in a complexity study of Newton's method and asked whether $4$ can be replaced by $1$, or even by $(d-1)/d$ \cite[Problem~1E, p.~33]{Smale1981}. Smale listed the question again, as the first addendum (\emph{Mean Value Problem}), in the second version of \emph{Mathematical problems for the next century} \cite[p.~21]{Smale1998} (see also \cite{Smale2000}). For forty-five years it stood alongside Sendov's conjecture as one of the central open problems in the analytic theory of complex polynomials, featured in the monographs of Rahman and Schmeisser \cite[Section~7.2]{RahmanSchmeisser2002} and Sheil-Small \cite[Section~10.4]{SheilSmall2002} and in surveys by Schmeisser \cite{Schmeisser2002} and Dubinin \cite{Dubinin2012}. For $d\le4$ the answer is yes, with $K(d)=(d-1)/d$ (see the introduction of \cite{DubininSugawa2009}). The same introduction reports a computer-assisted proof, due to Crane, for $d=5$, and Sendov and Marinov \cite{SendovMarinov2007} give numerical evidence that $K(d)=(d-1)/d$ for $d\le10$. For general $d$ the answer is no: the existence of a counterexample, of very large and unspecified degree, is proved in \cite{LeanMVP}, and Adamczewski and Colbrook gave an explicit one, of degree $29{,}984$ \cite{AdamczewskiColbrook}. Jatar and Ng proved $\sup_dK(d)>1.1018$ \cite{JatarNg2026}, the author proved $\sup_dK(d)>1.1559$ \cite{Goel1159}, and the author then proved in \cite{GoelK4}, using a reduction of Jatar and Ng, that the constant $4$ cannot be lowered at all:
+\[
+\lim_{d\to\infty}K(d)\ =\ \sup_{d\ge2}K(d)\ =\ 4 .
+\]
+The limit exists because $K(d)$ does not decrease with $d$ (\cite{Crane2006}, \cite[p.~99]{FujikawaSugawa2006}). On the other hand, $K(d)<4$ for every $d$: Beardon, Minda and Ng proved $K(d)\le4^{(d-2)/(d-1)}$ \cite{BeardonMindaNg}; Conte, Fujikawa and Lakic proved $K(d)\le4(d-1)/(d+1)$ \cite{ConteFujikawaLakic2007}; Fujikawa and Sugawa improved this to $K(d)\le4\bigl(1+(d-2)\,4^{-1/(d-1)}\bigr)/(d+1)$ \cite{FujikawaSugawa2006}; Dubinin proved $K(d)\le\frac{d-1}{d}\,4^{(d-2)/(d-1)}$ \cite{Dubinin2024} (stated without proof in \cite[(8)]{Dubinin2006}); and Crane proved $K(d)<4-2.263/\sqrt d$ for $d\ge8$ \cite{Crane2007}.
+
+So the constants $K(d)$ do not decrease, tend to $4$, and never reach it. How fast do they approach $4$? The first four of these bounds show only that $4-K(d)$ is at least of order $1/d$, and Crane's shows that it is at least of order $1/\sqrt d$. In this paper we prove that $K(d)\le G(d)$ for every $d\ge2$ (Theorem~\ref{thm:upper}), where $G(d)$ is an explicit infimum in terms of the Gr\"otzsch ring function, and deduce the closed-form bound $K(d)\le G(d)<4-4/\log d$ for every $d\ge8$ (Corollary~\ref{cor:log} and Table~\ref{tab:results}). Smale's bound follows from Koebe's one-quarter theorem, applied to the branch $F$ of $p^{-1}$ that fixes $0$; we apply instead a theorem of Betsakos \cite{Betsakos2013} (Theorem~\ref{thm:betsakos}) to a conformal map built from $F$, and the degree of $p$ enters through the Bernstein--Walsh inequality \cite[Theorem~5.5.7(a)]{Ransford1995} (see the outline of the proof of Theorem~\ref{thm:upper} below). The case of the Bernstein--Walsh inequality that we use is also a special case of an inequality of Dubinin \cite{Dubinin2008,Dubinin2012} (Remark~\ref{rem:credits}).
+
+The companion paper \cite{Gexpanded} shows that $1/\log d$ is not the true order of the gap $4-K(d)$ (Figure~\ref{fig:tldr}). By \cite[Theorems~1.3 and~1.4]{Gexpanded}, $4-K(d)\ge\min\bigl(1.1\cdot10^{-4},\,0.056/\sqrt{\log d}\bigr)$ for every $d\ge2$, and $4-K(d)\le4.9\cdot10^{4}\sqrt{\log\log\log d/\log d}$ for $d\ge\exp(1.04\cdot10^{10})$. This lower bound exceeds $4/\log d$ only when $\log d>36{,}363$; so for $8\le d\le e^{36{,}363}$ the bound of Corollary~\ref{cor:log} is the stronger one. Whether the factor $\sqrt{\log\log\log d}$ can be removed, and how large $4-K(d)$ is for moderate degrees, say $8\le d\le10^6$, are open questions; they are discussed in \cite[Section~6]{Gexpanded}. The proofs in this paper are independent of \cite{Gexpanded}.
+
+\begin{table}[H]
+\centering
+\caption{The main results of this paper. Here $\log$ is the natural logarithm, and $G(d):=\inf_{0<y<1}(4/y)\,e^{-\mu(y^{1/d})}$ is defined in \eqref{eq:G} below in terms of the Gr\"otzsch ring function $\mu$.}\label{tab:results}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}}
+\toprule
+ & Best result before this paper & New result\\
+\midrule
+Upper bound for $K(d)$ & The bound of Fujikawa and Sugawa \cite{FujikawaSugawa2006}; Crane's bound $K(d)<4-2.263/\sqrt d$ \cite{Crane2007} and Crane's numerical bounds at nine degrees & $K(d)\le G(d)$ for every $d\ge2$ (Theorem~\ref{thm:upper}), giving $K(d)\le G(d)<4-4/\log d$ for every $d\ge8$ (Corollary~\ref{cor:log})\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{The results}
+For $0<r<1$ let
+\begin{equation}\label{eq:mu}
+\mathcal K(r)\ :=\ \int_0^1\frac{dt}{\sqrt{(1-t^2)(1-r^2t^2)}},\qquad \mu(r)\ :=\ \frac{\pi}{2}\,\frac{\mathcal K\bigl(\sqrt{1-r^2}\bigr)}{\mathcal K(r)} .
+\end{equation}
+Here $\mathcal K$ is the complete elliptic integral of the first kind, and $\mu$ is the \emph{Gr\"otzsch ring function}. The function $\mu$ decreases from $\infty$ to $0$ on $(0,1)$. It satisfies $\mu(r)=\log(4/r)+O(r^2)$ as $r\to0$ and $\mu(r)\,\mu(\sqrt{1-r^2})=\pi^2/4$ for $0<r<1$, so that $\mu(r)\sim\pi^2/\bigl(2\log\frac{16}{1-r^2}\bigr)$ as $r\to1$ (Section~\ref{ssec:mu}). For each integer $d\ge2$, define
+\begin{equation}\label{eq:G}
+G(d)\ :=\ \inf_{0<y<1}\frac{4}{y}\,e^{-\mu(y^{1/d})}.
+\end{equation}
+
+\begin{theorem}\label{thm:upper}
+For every integer $d\ge2$,
+\[
+K(d)\ \le\ G(d)
+\]
+\textup{(}equivalently, $K(d)\le(4/y)\,e^{-\mu(y^{1/d})}$ for every $y\in(0,1)$\textup{)}.
+\end{theorem}
+
+For fixed $d$ the expression $(4/y)\,e^{-\mu(y^{1/d})}$ in \eqref{eq:G} tends to $\infty$ as $y\to0$ (by Lemma~\ref{lem:mu}(c) it exceeds $y^{1/d-1}$), and to $4$ from below as $y\to1$. To see that it is below $4$ for $y$ near $1$, put $L:=\log(1/y)$. For $0<L<d$, Lemma~\ref{lem:mu} and the inequality $1-e^{-t}\ge t-t^2/2$ bound $(4/y)\,e^{-\mu(y^{1/d})}$ by
+\[
+4\exp\Bigl(L-\frac{\pi^2}{2\log\bigl(8d/(L(1-L/d))\bigr)}\Bigr)
+\]
+(see Steps~1 and~3 of the proof of Corollary~\ref{cor:log} in Section~\ref{sec:upper}), and this is below $4$ when $L$ is small. So $G(d)<4$ for every $d\ge2$; thus Theorem~\ref{thm:upper} recovers Smale's bound $K(d)\le4$ and gives $K(d)<4$. For fixed $y$ the expression $(4/y)\,e^{-\mu(y^{1/d})}$ tends to $4/y>4$ as $d\to\infty$, so $y$ must tend to $1$ with $d$. When $d$ is large and $L$ is a small multiple of $1/\log d$, the displayed bound is approximately $4$ minus a positive multiple of $1/\log d$, since the logarithm in the display is then approximately $\log d$. This is why the bound in Corollary~\ref{cor:log} is $4$ minus a multiple of $1/\log d$. The choice $y=\exp(-1/(4\log d))$ leads to a bound in closed form.
+
+\begin{corollary}\label{cor:log}
+For every integer $d\ge8$,
+\[
+K(d)\ \le\ G(d)\ <\ 4-\frac{4}{\log d}.
+\]
+\end{corollary}
+
+At every degree $d\ge8$ this bound is below each of the five bounds quoted above and below the numerical bounds that Crane gives at nine degrees \cite{Crane2007} (Remark~\ref{rem:earlier}); see Table~\ref{tab:compare} and Figure~\ref{fig:bounds} (where Panel~\textbf{(b)} plots the monotonic step envelope formed by combining those earlier formulas with Crane's numerical bounds at $d=25,100,10^4$, using that $K(d)$ does not decrease with $d$). The infimum $G(d)$ itself is smaller (Remark~\ref{rem:weaker}), but still has a gap of order $1/\log d$: $(4-G(d))\log d\to2\pi^2$ as $d\to\infty$ (Proposition~\ref{prop:limit}), so $G(d)\to4$ as $d\to\infty$. At $d=7$, Theorem~\ref{thm:upper} does not give the bound of Corollary~\ref{cor:log}: $G(7)>4-4/\log7$ (Remark~\ref{rem:range}).
+
+Corollary~\ref{cor:log} shows that $K(d)$ can approach $4$ only slowly. For example, it gives $K(d)<3.9$ for $8\le d\le e^{40}$, and the bound of Beardon, Minda and Ng gives $K(d)\le4^{5/6}<3.9$ for $d\le7$; so a polynomial $p$ with $S(p)\ge3.9$ has degree larger than $2\cdot10^{17}$.
+
+\input{sections/table_compare}
+
+\subsection*{The ideas of the proofs}
+We first recall Smale's proof, and then say what we add to it. Dividing $p$ by a constant changes neither its critical points nor $S(p)$; so we may assume that the least modulus of a critical value of $p$ is $1$ (if it is $0$, then $S(p)=0$). Let $\zeta_m$ be a critical point with $|p(\zeta_m)|=1$. Since the unit disc $\D$ contains no critical value of $p$, the branch $F$ of $p^{-1}$ with $F(0)=0$ is defined and univalent on $\D$, and it omits $\zeta_m$. Since $F'(0)=1/p'(0)$, the definition of $S(p)$ gives $S(p)\le|p(\zeta_m)|/|\zeta_m\,p'(0)|=|F'(0)|/|\zeta_m|$. Koebe's one-quarter theorem gives $|\zeta_m|\ge|F'(0)|/4$, so $S(p)\le4$: this is Smale's theorem. This argument uses only that $F$ is univalent and omits $\zeta_m$. Our upper bound for $K(d)$ comes from using, in addition, that $p$ is a polynomial of degree $d$.
+
+\emph{Outline of the proof of Theorem~\ref{thm:upper}} (see Figure~\ref{fig:proof}). For $0<y<1$ let $V:=F(\D_y)$, where $\D_y$ is the open disc of radius $y$ about $0$. In the coordinate $x=-\zeta_m/z$, where $z$ is the variable of $p$, the complement of $\overline V$ becomes a bounded Jordan domain $E_y$ that contains the points $0$ and $-1$, the images of $\infty$ and of $\zeta_m$. The logarithmic capacity $\operatorname{cap}(\overline{E_y})$ of its closure (Section~\ref{ssec:capacity}) is $|\zeta_m|/(y\,|F'(0)|)$, which is at most $1/(y\,S(p))$. Let $f$ map $\D$ conformally onto $E_y$ with $f(0)=0$, and let $\xi:=f^{-1}(-1)$. On $\partial V$ we have $|p|=y$, at $\zeta_m$ we have $|p|=1$, and $p$ has a pole of order $d$ at $\infty$. So the function $P(w):=w^d\,p(-\zeta_m/f(w))$ is holomorphic in $\D$ (the factor $w^d$ cancels the pole of order $d$ of $p(-\zeta_m/f(w))$ at $w=0$), and $\limsup_{|w|\to1}|P(w)|\le y$. By the maximum principle, $|\xi|^d=|P(\xi)|\le y$ (a case of the Bernstein--Walsh inequality, Remark~\ref{rem:credits}). By a theorem of Betsakos \cite{Betsakos2013}, $1=|f(\xi)|\le4\operatorname{cap}(\overline{E_y})\,e^{-\mu(|\xi|)}$; since $\mu$ decreases and $|\xi|\le y^{1/d}$, this and the capacity bound above give $e^{\mu(y^{1/d})}\le e^{\mu(|\xi|)}\le4/(y\,S(p))$, which gives $K(d)\le(4/y)\,e^{-\mu(y^{1/d})}$ for every $y\in(0,1)$, and hence $K(d)\le G(d)$.
+
+\input{sections/fig_proof}
+
+\emph{Outline of the proof of Corollary~\ref{cor:log}.} Taking $y=\exp(-1/(4\log d))$ in \eqref{eq:G}, we use the identity $\mu(r)\,\mu(\sqrt{1-r^2})=\pi^2/4$ and the inequality $\mu(s)<\log(4/s)$ to bound $G(d)$ by an expression in elementary functions. For $d\ge21$ this expression is below $4-4/\log d$ by elementary inequalities; for the thirteen degrees $8\le d\le20$ the comparison is a finite computation in interval arithmetic.
+
+\subsection*{Organization}
+Section~\ref{sec:tools} collects the notation and the tools. Section~\ref{sec:upper} proves Theorem~\ref{thm:upper}, Corollary~\ref{cor:log} and Proposition~\ref{prop:limit}. Section~\ref{sec:discussion} closes with a brief discussion of open questions.

@@ -1,0 +1,291 @@
+\begin{figure}[p!]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+
+\def\mainW{8.05cm}
+\def\mainH{2.48cm}
+\def\infGap{0.52cm}
+\def\infW{0.88cm}
+\def\yCeil{2.2e-11}
+\def\yTop{1e-9}
+\def\yFloor{75}
+
+\begin{scope}[shift={(-3.55, 14.58)}]
+  \draw[fill=ruledBefore, draw=black!50, thin] (0.00, -0.11) rectangle (0.30, 0.12);
+  \node[anchor=west, font=\scriptsize] at (0.35, 0.01) {Ruled out at prior stages};
+  \draw[fill=ruledNow, draw=black!70, thin] (4.00, -0.11) rectangle (4.30, 0.12);
+  \node[anchor=west, font=\scriptsize] at (4.35, 0.01) {Ruled out at this stage};
+  \draw[fill=unknownK, draw=black!50, thin] (7.80, -0.11) rectangle (8.10, 0.12);
+  \node[anchor=west, font=\scriptsize] at (8.15, 0.01) {Not ruled out};
+  \node[star, star points=5, star point ratio=2.25, fill=holdsK, draw=black, line width=0.70pt, inner sep=2.0pt] at (10.65, 0.01) {};
+  \node[anchor=west, font=\scriptsize] at (10.95, 0.01) {Proved exact limit ($K^*=4$)};
+\end{scope}
+
+\node[anchor=south, font=\scriptsize\bfseries, text=black!80] at (-0.92, 13.84) {$K(d)$};
+\node[anchor=south, font=\scriptsize\bfseries, text=black!80] at (4.02, 13.84) {Finite degree $d$ ($8 \le d \le e^{10^{14}}$, double-log $d$, log gap to $4$)};
+\node[anchor=south, font=\scriptsize\bfseries, text=black!80] at (9.01, 13.84) {$d = \infty$};
+
+\begin{axis}[
+  name=u1, at={(0, 11.24cm)}, anchor=south west,
+  scale only axis, width=\mainW, height=\mainH,
+  xmode=log, ymode=log, y dir=reverse,
+  xmin=2.0794415, xmax=1e14, ymin=\yCeil, ymax=\yFloor,
+  ytick={3,0.1,0.01,1e-4,1e-6,1e-9},
+  yticklabels={$1$,$3.9$,$3.99$,$4\!-\!10^{-4}$,$4\!-\!10^{-6}$,$4$},
+  ytick pos=left, tick align=outside,
+  xtick=\empty,
+  tick label style={font=\tiny},
+  axis background/.style={fill=unknownK},
+  axis on top=true,
+]
+  \fill[ruledNow] (axis cs:2.0794415,\yCeil) rectangle (axis cs:1e14,\yTop);
+  \addplot[draw=none, fill=ruledNow] table[x=logd, y=gap] {figures/data_v0.30/gap_example.dat} -- (axis cs:1e14,\yFloor) -- (axis cs:2.0794415,\yFloor) -- cycle;
+  \draw[thick, black] (axis cs:2.0794415,\yTop) -- (axis cs:1e14,\yTop);
+  \addplot[thick, black] table[x=logd, y=gap] {figures/data_v0.30/gap_example.dat};
+  \node[font=\tiny\bfseries, text=white, inner sep=0pt] at (axis cs:1e6,1.45e-10) {Ruled out, since $K(d)\le 4$ (Smale 1981)};
+  \node[font=\tiny\bfseries, text=white, inner sep=0pt] at (axis cs:1e6,15.0) {Ruled out, since $K(d)\ge (d-1)/d$ (from $z^d+z$)};
+  \node[font=\scriptsize, text=black!80] at (axis cs:1e6,1e-3) {Not ruled out};
+\end{axis}
+\node[anchor=east, align=right, font=\scriptsize, inner sep=0pt] at ([xshift=-1.44cm]u1.west) {%
+  \textbf{(a) Smale 1981} \cite{Smale1981}\\[2pt]
+  Initial bounds\\
+  $(d-1)/d \le K(d) \le 4$%
+};
+\begin{axis}[
+  name=ui1, at={(u1.south east)}, xshift=\infGap, anchor=south west,
+  scale only axis, width=\infW, height=\mainH,
+  ymode=log, y dir=reverse,
+  xmin=0, xmax=1, ymin=\yCeil, ymax=\yFloor,
+  xtick=\empty, ytick=\empty,
+  axis on top=true, clip=false,
+]
+  \fill[ruledNow] (axis cs:0,\yCeil) rectangle (axis cs:1,\yTop);
+  \fill[unknownK] (axis cs:0,\yTop) rectangle (axis cs:1,3);
+  \fill[ruledNow] (axis cs:0,3) rectangle (axis cs:1,\yFloor);
+  \draw[thick, black] (axis cs:0,\yTop) -- (axis cs:1,\yTop);
+  \draw[thick, black] (axis cs:0,3) -- (axis cs:1,3);
+  \filldraw[fill=white, draw=black, thick] (axis cs:0.5,3) circle (2.3pt);
+  \node[font=\scriptsize, anchor=west, align=left] at (axis cs:1.12,1e-4) {$1 \le K^* \le 4$};
+  \node[font=\tiny, anchor=west, align=left] at (axis cs:1.12,3e-1) {Smale asked\\[-1pt]if $K^*=1$};
+\end{axis}
+
+\begin{axis}[
+  name=u2, at={(0, 8.43cm)}, anchor=south west,
+  scale only axis, width=\mainW, height=\mainH,
+  xmode=log, ymode=log, y dir=reverse,
+  xmin=2.0794415, xmax=1e14, ymin=\yCeil, ymax=\yFloor,
+  ytick={3,0.1,0.01,1e-4,1e-6,1e-9},
+  yticklabels={$1$,$3.9$,$3.99$,$4\!-\!10^{-4}$,$4\!-\!10^{-6}$,$4$},
+  ytick pos=left, tick align=outside,
+  xtick=\empty,
+  tick label style={font=\tiny},
+  axis background/.style={fill=unknownK},
+  axis on top=true,
+]
+  \addplot[draw=none, fill=ruledNow] table[x=logd, y=gap] {figures/data_v0.30/region_before_low.dat} -- cycle;
+  \fill[ruledBefore] (axis cs:2.0794415,\yCeil) rectangle (axis cs:1e14,\yTop);
+  \addplot[draw=none, fill=ruledBefore] table[x=logd, y=gap] {figures/data_v0.30/gap_example.dat} -- (axis cs:1e14,\yFloor) -- (axis cs:2.0794415,\yFloor) -- cycle;
+  \draw[thick, black] (axis cs:2.0794415,\yTop) -- (axis cs:1e14,\yTop);
+  \addplot[thick, black] table[x=logd, y=gap] {figures/data_v0.30/gap_example.dat};
+  \addplot[thick, black] table[x=logd, y=earlier] {figures/data_v0.30/gap_earlier.dat};
+\end{axis}
+\node[anchor=east, align=right, font=\scriptsize, inner sep=0pt] at ([xshift=-1.44cm]u2.west) {%
+  \textbf{(b) 2002--2024}\\[1.5pt]
+  Beardon--Minda--Ng,\\
+  Fujikawa--Sugawa,\\
+  Crane, Dubinin\\
+  {\tiny\cite{BeardonMindaNg,ConteFujikawaLakic2007,FujikawaSugawa2006,Dubinin2024,Crane2007}}%
+};
+\begin{axis}[
+  name=ui2, at={(u2.south east)}, xshift=\infGap, anchor=south west,
+  scale only axis, width=\infW, height=\mainH,
+  ymode=log, y dir=reverse,
+  xmin=0, xmax=1, ymin=\yCeil, ymax=\yFloor,
+  xtick=\empty, ytick=\empty,
+  axis on top=true, clip=false,
+]
+  \fill[ruledBefore] (axis cs:0,\yCeil) rectangle (axis cs:1,\yTop);
+  \fill[unknownK] (axis cs:0,\yTop) rectangle (axis cs:1,3);
+  \fill[ruledBefore] (axis cs:0,3) rectangle (axis cs:1,\yFloor);
+  \draw[thick, black] (axis cs:0,\yTop) -- (axis cs:1,\yTop);
+  \draw[thick, black] (axis cs:0,3) -- (axis cs:1,3);
+  \filldraw[fill=white, draw=black, thick] (axis cs:0.5,3) circle (2.3pt);
+  \node[font=\scriptsize, anchor=west, align=left] at (axis cs:1.12,1e-3) {Unchanged\\[-1pt]at $d=\infty$};
+\end{axis}
+
+\begin{axis}[
+  name=u3, at={(0, 5.62cm)}, anchor=south west,
+  scale only axis, width=\mainW, height=\mainH,
+  xmode=log, ymode=log, y dir=reverse,
+  xmin=2.0794415, xmax=1e14, ymin=\yCeil, ymax=\yFloor,
+  ytick={3,0.1,0.01,1e-4,1e-6,1e-9},
+  yticklabels={$1$,$3.9$,$3.99$,$4\!-\!10^{-4}$,$4\!-\!10^{-6}$,$4$},
+  ytick pos=left, tick align=outside,
+  xtick=\empty,
+  tick label style={font=\tiny},
+  axis background/.style={fill=unknownK},
+  axis on top=true,
+]
+  \addplot[draw=none, fill=ruledBefore] table[x=logd, y=gap] {figures/data_v0.30/region_before_low.dat} -- cycle;
+  \fill[ruledBefore] (axis cs:2.0794415,\yCeil) rectangle (axis cs:1e14,\yTop);
+  \addplot[draw=none, fill=ruledBefore] table[x=logd, y=gap] {figures/data_v0.30/gap_example.dat} -- (axis cs:1e14,\yFloor) -- (axis cs:2.0794415,\yFloor) -- cycle;
+  \draw[thick, black] (axis cs:2.0794415,\yTop) -- (axis cs:1e14,\yTop);
+  \addplot[thick, black] table[x=logd, y=gap] {figures/data_v0.30/gap_example.dat};
+  \addplot[thick, black] table[x=logd, y=earlier] {figures/data_v0.30/gap_earlier.dat};
+  \draw[ruledNow, line width=2.0pt] (axis cs:10.3084,3) -- (axis cs:1e14,3);
+  \filldraw[fill=ruledNow, draw=black, thin] (axis cs:10.3084,3) circle (2.0pt);
+\end{axis}
+\node[anchor=east, align=right, font=\scriptsize, inner sep=0pt] at ([xshift=-1.44cm]u3.west) {%
+  \textbf{(c) Early 2026}\\[1.5pt]
+  Adamczewski--Colbrook,\\
+  Jatar--Ng, Goel\\
+  {\tiny\cite{LeanMVP,AdamczewskiColbrook,JatarNg2026,Goel1159}}%
+};
+\begin{axis}[
+  name=ui3, at={(u3.south east)}, xshift=\infGap, anchor=south west,
+  scale only axis, width=\infW, height=\mainH,
+  ymode=log, y dir=reverse,
+  xmin=0, xmax=1, ymin=\yCeil, ymax=\yFloor,
+  xtick=\empty, ytick=\empty,
+  axis on top=true, clip=false,
+]
+  \fill[ruledBefore] (axis cs:0,\yCeil) rectangle (axis cs:1,\yTop);
+  \fill[unknownK] (axis cs:0,\yTop) rectangle (axis cs:1,2.8441);
+  \fill[ruledBefore] (axis cs:0,3) rectangle (axis cs:1,\yFloor);
+  \draw[thick, black] (axis cs:0,\yTop) -- (axis cs:1,\yTop);
+  \draw[very thin, black] (axis cs:0,3) -- (axis cs:1,3);
+  \fill[ruledNow] (axis cs:0,2.8441) rectangle (axis cs:1,3);
+  \draw[ruledNow, line width=2.0pt] (axis cs:0,2.8441) -- (axis cs:1,2.8441);
+  \node[font=\tiny, anchor=west, inner sep=1pt, align=left] (ug115) at (axis cs:1.14,1.5e-4) {\textbf{Goel}:\\[-1pt]$K^* > 1.1559$\\[2pt]\textbf{Jatar--Ng}:\\[-1pt]$K^* > 1.1018$};
+  \draw[-stealth, thin, ruledNow] (ug115.south west) -- (axis cs:1.03,2.70);
+\end{axis}
+
+\begin{axis}[
+  name=u4, at={(0, 2.81cm)}, anchor=south west,
+  scale only axis, width=\mainW, height=\mainH,
+  xmode=log, ymode=log, y dir=reverse,
+  xmin=2.0794415, xmax=1e14, ymin=\yCeil, ymax=\yFloor,
+  ytick={3,0.1,0.01,1e-4,1e-6,1e-9},
+  yticklabels={$1$,$3.9$,$3.99$,$4\!-\!10^{-4}$,$4\!-\!10^{-6}$,$4$},
+  ytick pos=left, tick align=outside,
+  xtick=\empty,
+  tick label style={font=\tiny},
+  axis background/.style={fill=unknownK},
+  axis on top=true,
+]
+  \addplot[draw=none, fill=ruledBefore] table[x=logd, y=gap] {figures/data_v0.30/region_before_low.dat} -- cycle;
+  \fill[ruledBefore] (axis cs:2.0794415,\yCeil) rectangle (axis cs:1e14,\yTop);
+  \addplot[draw=none, fill=ruledBefore] table[x=logd, y=gap] {figures/data_v0.30/gap_example.dat} -- (axis cs:1e14,\yFloor) -- (axis cs:2.0794415,\yFloor) -- cycle;
+  \draw[thick, black] (axis cs:2.0794415,\yTop) -- (axis cs:1e14,\yTop);
+  \addplot[thick, black] table[x=logd, y=gap] {figures/data_v0.30/gap_example.dat};
+  \addplot[thick, black] table[x=logd, y=earlier] {figures/data_v0.30/gap_earlier.dat};
+  \draw[ruledBefore, line width=1.6pt] (axis cs:10.3084,3) -- (axis cs:1e14,3);
+  \filldraw[fill=ruledBefore, draw=black!50, thin] (axis cs:10.3084,3) circle (1.6pt);
+  \node[font=\footnotesize, text=black!80] at (axis cs:1e6,1e-3) {How fast does $K(d) \to 4$?};
+\end{axis}
+\node[anchor=east, align=right, font=\scriptsize, inner sep=0pt] at ([xshift=-1.44cm]u4.west) {%
+  \textbf{(d) Goel 2026} \cite{GoelK4}\\[2pt]
+  $d=\infty$ resolved:\\
+  $K^* = 4$%
+};
+\begin{axis}[
+  name=ui4, at={(u4.south east)}, xshift=\infGap, anchor=south west,
+  scale only axis, width=\infW, height=\mainH,
+  ymode=log, y dir=reverse,
+  xmin=0, xmax=1, ymin=\yCeil, ymax=\yFloor,
+  xtick=\empty, ytick=\empty,
+  axis on top=true, clip=false,
+]
+  \fill[ruledBefore] (axis cs:0,\yCeil) rectangle (axis cs:1,\yTop);
+  \fill[ruledNow] (axis cs:0,\yTop) rectangle (axis cs:1,2.8441);
+  \fill[ruledBefore] (axis cs:0,2.8441) rectangle (axis cs:1,\yFloor);
+  \draw[thick, black] (axis cs:0,\yTop) -- (axis cs:1,\yTop);
+  \draw[thick, black] (axis cs:0,3) -- (axis cs:1,3);
+  \node[star, star points=5, star point ratio=2.25, fill=white, draw=white, line width=1.8pt, inner sep=3.35pt] at (axis cs:0.5,\yTop) {};
+  \node[star, star points=5, star point ratio=2.25, fill=holdsK, draw=black, line width=0.85pt, inner sep=2.85pt] at (axis cs:0.5,\yTop) {};
+  \node[font=\scriptsize, anchor=west, align=left] at (axis cs:1.15,3e-9) {\textbf{$K^* = 4$}\\(exact)};
+  \node[font=\tiny, anchor=west, align=left] at (axis cs:1.15,1e-3) {All $y<4$\\[-1pt]ruled out\\[-1pt]at $d=\infty$};
+\end{axis}
+\draw[densely dotted, thick, black!55] ([yshift=-0.326cm]u4.north east) -- ([yshift=-0.326cm]ui4.north west);
+
+\begin{axis}[
+  name=u5, at={(0, 0cm)}, anchor=south west,
+  scale only axis, width=\mainW, height=\mainH,
+  xmode=log, ymode=log, y dir=reverse,
+  xmin=2.0794415, xmax=1e14, ymin=\yCeil, ymax=\yFloor,
+  ytick={3,0.1,0.01,1e-4,1e-6,1e-9},
+  yticklabels={$1$,$3.9$,$3.99$,$4\!-\!10^{-4}$,$4\!-\!10^{-6}$,$4$},
+  ytick pos=left,
+  xtick={2.0794415,1e1,1e2,1e4,1e6,1e8,1e10,1e12,1e14},
+  xticklabels={$8$,$e^{10}$,$e^{10^2}$,$e^{10^4}$,$e^{10^6}$,$e^{10^8}$,$e^{10^{10}}$,$e^{10^{12}}$,$e^{10^{14}}$},
+  xtick pos=bottom, tick align=outside,
+  xlabel={degree $d$ (double-log $d$; log gap truncated at $10^{-9}$; bands below $1$ and above $4$ not to scale)},
+  xlabel style={font=\scriptsize},
+  tick label style={font=\tiny},
+  axis background/.style={fill=unknownK},
+  axis on top=true,
+]
+  \addplot[draw=none, fill=ruledNow] table[x=logd, y=gap] {figures/data_v0.30/region_new_low.dat} -- cycle;
+  \addplot[draw=none, fill=ruledNow] table[x=logd, y=gap] {figures/data_v0.30/region_new_top.dat} -- cycle;
+  \addplot[draw=none, fill=ruledBefore] table[x=logd, y=gap] {figures/data_v0.30/region_before_low.dat} -- cycle;
+  \fill[ruledBefore] (axis cs:2.0794415,\yCeil) rectangle (axis cs:1e14,\yTop);
+  \addplot[draw=none, fill=ruledBefore] table[x=logd, y=gap] {figures/data_v0.30/gap_example.dat} -- (axis cs:1e14,\yFloor) -- (axis cs:2.0794415,\yFloor) -- cycle;
+  \draw[thick, black] (axis cs:2.0794415,\yTop) -- (axis cs:1e14,\yTop);
+  \addplot[thick, black] table[x=logd, y=gap] {figures/data_v0.30/gap_example.dat};
+  \addplot[thick, black] table[x=logd, y=earlier] {figures/data_v0.30/gap_earlier.dat};
+  \draw[ruledBefore, line width=1.4pt] (axis cs:10.3084,3) -- (axis cs:1.04e10,3);
+  \filldraw[fill=ruledBefore, draw=black!50, thin] (axis cs:10.3084,3) circle (1.5pt);
+  \addplot[very thick, black] table[x=logd, y expr={max(\thisrow{theorem},\thisrow{three})}] {figures/data_v0.30/gap_curves.dat};
+  \addplot[very thick, black] table[x=logd, y=five] {figures/data_v0.30/gap_five.dat};
+  \draw[thick, black] (axis cs:1.04e10,0.85119) -- (axis cs:1.04e10,3);
+  \ifshortpaper
+    \node[font=\scriptsize\bfseries, text=white] at (axis cs:3.5e5,1.2e-7) {Ruled out by this work};
+  \else
+    \node[font=\scriptsize\bfseries, text=white] at (axis cs:3.5e5,1.2e-7) {Ruled out by this paper};
+  \fi
+  \node[font=\tiny\bfseries, text=white, anchor=east, inner sep=0pt] at (axis cs:7.0e13,0.52) {Ruled out};
+  \node[font=\scriptsize, text=black!80] at (axis cs:2.5e7,4.0e-2) {Not ruled out};
+  \node[circle, draw=black, fill=white, line width=0.8pt, inner sep=1.1pt, font=\scriptsize\bfseries] at (axis cs:2.8e3,3.5e-2) {A};
+  \node[circle, draw=black, fill=white, line width=0.8pt, inner sep=1.1pt, font=\scriptsize\bfseries] at (axis cs:4.5e8,1.0e-5) {B};
+  \node[circle, draw=black, fill=white, line width=0.8pt, inner sep=1.1pt, font=\scriptsize\bfseries] at (axis cs:6e10,2.5e-2) {C};
+\end{axis}
+\node[anchor=east, align=right, font=\scriptsize, inner sep=0pt] at ([xshift=-1.44cm]u5.west) {%
+  \ifshortpaper
+    \textbf{(e) This work}\\[2pt]
+    \textbf{(A)} here; \textbf{(B)},\,\textbf{(C)}\\
+    in~\cite{Gexpanded}%
+  \else
+    \textbf{(e) This paper}\\[2pt]
+    All bounds\\
+    \textbf{(A)}, \textbf{(B)}, \textbf{(C)}%
+  \fi
+};
+\begin{axis}[
+  name=ui5, at={(u5.south east)}, xshift=\infGap, anchor=south west,
+  scale only axis, width=\infW, height=\mainH,
+  ymode=log, y dir=reverse,
+  xmin=0, xmax=1, ymin=\yCeil, ymax=\yFloor,
+  xtick={0.5}, xticklabels={$d=\infty$}, xticklabel style={font=\scriptsize}, xtick pos=bottom, tick align=outside,
+  ytick=\empty,
+  axis on top=true, clip=false,
+]
+  \fill[ruledBefore] (axis cs:0,\yCeil) rectangle (axis cs:1,\yTop);
+  \fill[ruledBefore] (axis cs:0,\yTop) rectangle (axis cs:1,\yFloor);
+  \draw[thick, black] (axis cs:0,\yTop) -- (axis cs:1,\yTop);
+  \draw[thick, black] (axis cs:0,3) -- (axis cs:1,3);
+  \node[star, star points=5, star point ratio=2.25, fill=white, draw=white, line width=1.8pt, inner sep=3.35pt] at (axis cs:0.5,\yTop) {};
+  \node[star, star points=5, star point ratio=2.25, fill=holdsK, draw=black, line width=0.85pt, inner sep=2.85pt] at (axis cs:0.5,\yTop) {};
+  \node[font=\scriptsize, anchor=west, align=left] at (axis cs:1.15,3e-9) {\textbf{$K^* = 4$}\\(exact)};
+\end{axis}
+\draw[densely dotted, thick, black!55] ([yshift=-0.326cm]u5.north east) -- ([yshift=-0.326cm]ui5.north west);
+\draw[thin] ([xshift=0.19cm, yshift=-3pt]u5.south east) -- ([xshift=0.26cm, yshift=3pt]u5.south east);
+\draw[thin] ([xshift=0.27cm, yshift=-3pt]u5.south east) -- ([xshift=0.34cm, yshift=3pt]u5.south east);
+
+\end{tikzpicture}
+\ifshortpaper
+\caption{History of Smale's mean value problem (1981--2026) across degrees $8 \le d \le e^{10^{14}}$ (double-log $d$, inverted log gap $4-K(d)$) and $K^* := \lim_{d\to\infty} K(d)$. \textbf{Panel~(e):} \textbf{(A)}~$G(d)$ (Theorem~\ref{thm:upper} of this paper); \textbf{(B)}~and~\textbf{(C)}~asymptotic bounds of the companion paper \cite[Theorems~1.3 and~1.4]{Gexpanded}. See Figure~\ref{fig:bounds} on the next page for a linear-scale zoom of region~\textbf{(A)} ($8 \le d \le 10^6$).}
+\else
+\caption{History of Smale's mean value problem (1981--2026) across degrees $8 \le d \le e^{10^{14}}$ (double-log $d$, inverted log gap $4-K(d)$) and $K^* := \lim_{d\to\infty} K(d)$. \textbf{This paper (e):} \textbf{(A)}~$G(d)$ (Theorem~\ref{thm:upper}); \textbf{(B)}~Theorem~\ref{thm:three}; \textbf{(C)}~Theorem~\ref{thm:five}. See Figure~\ref{fig:bounds} on the next page for a linear-scale zoom of region~\textbf{(A)} ($8 \le d \le 10^6$), and Section~1 for details and citations.}
+\fi
+\label{fig:tldr}
+\end{figure}

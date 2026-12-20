@@ -1,0 +1,6 @@
+# certified lower ends of (4 - T(d)) log d, T(d) from Table tab:compare
+d gap
+8 4.044513
+100 6.790323
+10000 9.675462
+1000000 11.39227

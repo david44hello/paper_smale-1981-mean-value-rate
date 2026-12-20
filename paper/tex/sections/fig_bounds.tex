@@ -1,0 +1,266 @@
+\begin{figure}[p!]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+
+\def\mainW{9.40cm}
+\def\mainH{2.26cm}
+\def\infGap{0.38cm}
+\def\infW{0.96cm}
+
+\def\lowerCoords{(8,0.875) (9,0.8889) (10,0.9000) (12,0.9167) (15,0.9333) (20,0.9500) (30,0.9667) (50,0.9800) (100,0.9900) (300,0.9967) (1000,0.9990) (10000,0.9999) (1000000,1.0000)}
+
+\def\envCoords{(8,2.6320) (10,2.8574) (12,3.0203) (15,3.1936) (18,3.3152) (19.56,3.365) (25,3.365) (25,3.4937) (26,3.5119) (30,3.5738) (32,3.5985) (35.65,3.621) (100,3.621) (100,3.7737) (121,3.7943) (178,3.8304) (316,3.8727) (562,3.9045) (1000,3.9284) (1778,3.9463) (2529,3.955) (10000,3.955) (10000,3.9774) (17783,3.9830) (31623,3.9873) (100000,3.9928) (316228,3.9960) (1000000,3.9977)}
+
+\begin{scope}[shift={(-3.15, 13.56)}]
+  \draw[fill=ruledBefore, draw=black!50, thin] (0.00, -0.11) rectangle (0.30, 0.12);
+  \node[anchor=west, font=\scriptsize] at (0.35, 0.01) {Ruled out at prior stages};
+  \draw[fill=ruledNow, draw=black!70, thin] (3.95, -0.11) rectangle (4.25, 0.12);
+  \node[anchor=west, font=\scriptsize] at (4.30, 0.01) {Ruled out at this stage};
+  \draw[fill=unknownK, draw=black!50, thin] (7.65, -0.11) rectangle (7.95, 0.12);
+  \node[anchor=west, font=\scriptsize] at (8.00, 0.01) {Not ruled out};
+  \node[star, star points=5, star point ratio=2.25, fill=holdsK, draw=black, line width=0.70pt, inner sep=2.0pt] at (10.55, 0.01) {};
+  \node[anchor=west, font=\scriptsize] at (10.82, 0.01) {Proved exact limit ($K^*=4$)};
+\end{scope}
+
+\node[anchor=south, font=\scriptsize\bfseries, text=black!80] at (-0.28, 12.82) {$K(d)$};
+\node[anchor=south, font=\scriptsize\bfseries, text=black!80] at (4.70, 12.82) {Finite degree $d$ ($8 \le d \le 10^6$)};
+\node[anchor=south, font=\scriptsize\bfseries, text=black!80] at (10.26, 12.82) {$d = \infty$};
+
+\begin{axis}[
+  name=m1, at={(0, 10.44cm)}, anchor=south west,
+  scale only axis, width=\mainW, height=\mainH,
+  xmode=log, xmin=8, xmax=1e6, ymin=0.35, ymax=4.50,
+  ytick={1,2,3,4}, ytick pos=left, tick align=outside,
+  xtick=\empty,
+  tick label style={font=\scriptsize},
+  axis background/.style={fill=unknownK},
+  axis on top=true,
+]
+  \fill[ruledNow] (axis cs:8,4) rectangle (axis cs:1e6,4.50);
+  \addplot[draw=none, fill=ruledNow] coordinates {\lowerCoords} -- (axis cs:1e6,0.35) -- (axis cs:8,0.35) -- cycle;
+  \draw[thick, black] (axis cs:8,4) -- (axis cs:1e6,4);
+  \addplot[thick, black] coordinates {\lowerCoords};
+  \node[font=\scriptsize\bfseries, anchor=west, text=white] at (axis cs:10,4.25) {Ruled out, since $K(d)\le 4$ (Smale 1981)};
+  \node[font=\scriptsize\bfseries, anchor=west, text=white] at (axis cs:10,0.64) {Ruled out, since $K(d)\ge (d-1)/d$ (from $z^d + z$)};
+  \node[font=\footnotesize, text=black!80] at (axis cs:3000,2.50) {Not ruled out};
+\end{axis}
+\node[anchor=east, align=right, font=\scriptsize, inner sep=0pt] at ([xshift=-0.62cm]m1.west) {%
+  \textbf{(a) Smale 1981} \cite{Smale1981}\\[2pt]
+  Initial bounds\\
+  $(d-1)/d \le K(d) \le 4$%
+};
+\begin{axis}[
+  name=i1, at={(m1.south east)}, xshift=\infGap, anchor=south west,
+  scale only axis, width=\infW, height=\mainH,
+  xmin=0, xmax=1, ymin=0.35, ymax=4.50,
+  xtick=\empty, ytick=\empty,
+  axis on top=true, clip=false,
+]
+  \fill[ruledNow] (axis cs:0,4) rectangle (axis cs:1,4.50);
+  \fill[unknownK] (axis cs:0,1) rectangle (axis cs:1,4);
+  \fill[ruledNow] (axis cs:0,0.35) rectangle (axis cs:1,1);
+  \draw[thick, black] (axis cs:0,4) -- (axis cs:1,4);
+  \draw[thick, black] (axis cs:0,1) -- (axis cs:1,1);
+  \filldraw[fill=white, draw=black, thick] (axis cs:0.5,1) circle (2.3pt);
+  \node[font=\scriptsize, anchor=west, align=left] at (axis cs:1.12,2.55) {$1 \le K^* \le 4$};
+  \node[font=\tiny, anchor=west, align=left] at (axis cs:1.12,1.02) {Smale asked\\[-1pt]if $K^*=1$};
+\end{axis}
+
+\begin{axis}[
+  name=m2, at={(0, 7.83cm)}, anchor=south west,
+  scale only axis, width=\mainW, height=\mainH,
+  xmode=log, xmin=8, xmax=1e6, ymin=0.35, ymax=4.50,
+  ytick={1,2,3,4}, ytick pos=left, tick align=outside,
+  xtick=\empty,
+  tick label style={font=\scriptsize},
+  axis background/.style={fill=unknownK},
+  axis on top=true,
+]
+  \fill[ruledBefore] (axis cs:8,4) rectangle (axis cs:1e6,4.50);
+  \addplot[draw=none, fill=ruledBefore] coordinates {\lowerCoords} -- (axis cs:1e6,0.35) -- (axis cs:8,0.35) -- cycle;
+  \addplot[draw=none, fill=ruledNow] coordinates {(8,4) \envCoords (1000000,4)} -- cycle;
+  \draw[thick, black] (axis cs:8,4) -- (axis cs:1e6,4);
+  \addplot[thick, black] coordinates {\lowerCoords};
+  \addplot[thick, black] coordinates {\envCoords};
+  \node[font=\scriptsize, anchor=west, inner sep=1pt] (fs2) at (axis cs:20,1.78) {Fujikawa--Sugawa (2006)};
+  \draw[-stealth, thin] (fs2.west) -- (axis cs:12.5,2.98);
+  \node[font=\scriptsize, anchor=north, inner sep=1pt] (st2) at (axis cs:520,2.80) {Crane steps ($d\le 25,100,10^4$)};
+  \draw[-stealth, thin] (st2.north west) -- (axis cs:72,3.59);
+  \node[font=\scriptsize, anchor=north, inner sep=1pt] (cr2) at (axis cs:6.5e4,3.15) {Crane (2007): $4 - 2.263/\sqrt{d}$};
+  \draw[-stealth, thin] (cr2.north) -- (axis cs:6.5e4,3.96);
+\end{axis}
+\node[anchor=east, align=right, font=\scriptsize, inner sep=0pt] at ([xshift=-0.62cm]m2.west) {%
+  \textbf{(b) 2002--2024}\\[1.5pt]
+  Beardon--Minda--Ng,\\
+  Fujikawa--Sugawa,\\
+  Crane, Dubinin\\
+  {\tiny\cite{BeardonMindaNg,ConteFujikawaLakic2007,FujikawaSugawa2006,Dubinin2024,Crane2007}}%
+};
+\begin{axis}[
+  name=i2, at={(m2.south east)}, xshift=\infGap, anchor=south west,
+  scale only axis, width=\infW, height=\mainH,
+  xmin=0, xmax=1, ymin=0.35, ymax=4.50,
+  xtick=\empty, ytick=\empty,
+  axis on top=true, clip=false,
+]
+  \fill[ruledBefore] (axis cs:0,4) rectangle (axis cs:1,4.50);
+  \fill[unknownK] (axis cs:0,1) rectangle (axis cs:1,4);
+  \fill[ruledBefore] (axis cs:0,0.35) rectangle (axis cs:1,1);
+  \draw[thick, black] (axis cs:0,4) -- (axis cs:1,4);
+  \draw[thick, black] (axis cs:0,1) -- (axis cs:1,1);
+  \filldraw[fill=white, draw=black, thick] (axis cs:0.5,1) circle (2.3pt);
+  \node[font=\scriptsize, anchor=west, align=left] at (axis cs:1.12,2.50) {Unchanged\\[-1pt]at $d=\infty$};
+\end{axis}
+
+\begin{axis}[
+  name=m3, at={(0, 5.22cm)}, anchor=south west,
+  scale only axis, width=\mainW, height=\mainH,
+  xmode=log, xmin=8, xmax=1e6, ymin=0.35, ymax=4.50,
+  ytick={1,2,3,4}, ytick pos=left, tick align=outside,
+  xtick=\empty,
+  tick label style={font=\scriptsize},
+  axis background/.style={fill=unknownK},
+  axis on top=true,
+]
+  \fill[ruledBefore] (axis cs:8,4) rectangle (axis cs:1e6,4.50);
+  \addplot[draw=none, fill=ruledBefore] coordinates {\lowerCoords} -- (axis cs:1e6,0.35) -- (axis cs:8,0.35) -- cycle;
+  \addplot[draw=none, fill=ruledBefore] coordinates {(8,4) \envCoords (1000000,4)} -- cycle;
+  \draw[thick, black] (axis cs:8,4) -- (axis cs:1e6,4);
+  \addplot[thick, black] coordinates {\lowerCoords};
+  \addplot[thick, black] coordinates {\envCoords};
+  \draw[ruledNow, line width=2.0pt] (axis cs:29984,1.00) -- (axis cs:1e6,1.00);
+  \filldraw[fill=ruledNow, draw=black, thin] (axis cs:29984,1.00) circle (2.0pt);
+  \node[font=\scriptsize, anchor=south, inner sep=1.5pt] (ac3) at (axis cs:12000,1.95) {Adamczewski--Colbrook: $K(d)>1$ ($d\ge 29{,}984$)};
+  \draw[-stealth, thin] (ac3.south) -- (axis cs:29984,1.12);
+\end{axis}
+\node[anchor=east, align=right, font=\scriptsize, inner sep=0pt] at ([xshift=-0.62cm]m3.west) {%
+  \textbf{(c) Early 2026}\\[1.5pt]
+  Adamczewski--Colbrook,\\
+  Jatar--Ng, Goel\\
+  {\tiny\cite{LeanMVP,AdamczewskiColbrook,JatarNg2026,Goel1159}}%
+};
+\begin{axis}[
+  name=i3, at={(m3.south east)}, xshift=\infGap, anchor=south west,
+  scale only axis, width=\infW, height=\mainH,
+  xmin=0, xmax=1, ymin=0.35, ymax=4.50,
+  xtick=\empty, ytick=\empty,
+  axis on top=true, clip=false,
+]
+  \fill[ruledBefore] (axis cs:0,4) rectangle (axis cs:1,4.50);
+  \fill[unknownK] (axis cs:0,1.1559) rectangle (axis cs:1,4);
+  \fill[ruledNow] (axis cs:0,1) rectangle (axis cs:1,1.1559);
+  \fill[ruledBefore] (axis cs:0,0.35) rectangle (axis cs:1,1);
+  \draw[thick, black] (axis cs:0,4) -- (axis cs:1,4);
+  \draw[very thin, black] (axis cs:0,1) -- (axis cs:1,1);
+  \draw[thin, black] (axis cs:0,1.1559) -- (axis cs:1,1.1559);
+  \node[font=\tiny, anchor=west, inner sep=1pt, align=left] (g115) at (axis cs:1.22,2.25) {\textbf{Goel}:\\[-1pt]$K^* > 1.1559$};
+  \node[font=\tiny, anchor=west, inner sep=1pt, align=left] (jn110) at (axis cs:1.22,0.70) {\textbf{Jatar--Ng}:\\[-1pt]$K^* > 1.1018$};
+  \draw[-stealth, thin] (g115.west) -- (axis cs:1.02,1.16);
+  \draw[-stealth, thin] (jn110.west) -- (axis cs:1.02,1.08);
+\end{axis}
+
+\begin{axis}[
+  name=m4, at={(0, 2.61cm)}, anchor=south west,
+  scale only axis, width=\mainW, height=\mainH,
+  xmode=log, xmin=8, xmax=1e6, ymin=0.35, ymax=4.50,
+  ytick={1,2,3,4}, ytick pos=left, tick align=outside,
+  xtick=\empty,
+  tick label style={font=\scriptsize},
+  axis background/.style={fill=unknownK},
+  axis on top=true,
+]
+  \fill[ruledBefore] (axis cs:8,4) rectangle (axis cs:1e6,4.50);
+  \addplot[draw=none, fill=ruledBefore] coordinates {\lowerCoords} -- (axis cs:1e6,0.35) -- (axis cs:8,0.35) -- cycle;
+  \addplot[draw=none, fill=ruledBefore] coordinates {(8,4) \envCoords (1000000,4)} -- cycle;
+  \draw[thick, black] (axis cs:8,4) -- (axis cs:1e6,4);
+  \addplot[thick, black] coordinates {\lowerCoords};
+  \addplot[thick, black] coordinates {\envCoords};
+  \draw[ruledBefore, line width=1.6pt] (axis cs:29984,1.00) -- (axis cs:1e6,1.00);
+  \filldraw[fill=ruledBefore, draw=black!50, thin] (axis cs:29984,1.00) circle (1.6pt);
+  \node[font=\footnotesize, text=black!80] at (axis cs:3000,2.35) {How fast does $K(d) \to 4$?};
+\end{axis}
+\node[anchor=east, align=right, font=\scriptsize, inner sep=0pt] at ([xshift=-0.62cm]m4.west) {%
+  \textbf{(d) Goel 2026} \cite{GoelK4}\\[2pt]
+  $d=\infty$ resolved:\\
+  $K^* = 4$%
+};
+\begin{axis}[
+  name=i4, at={(m4.south east)}, xshift=\infGap, anchor=south west,
+  scale only axis, width=\infW, height=\mainH,
+  xmin=0, xmax=1, ymin=0.35, ymax=4.50,
+  xtick=\empty, ytick=\empty,
+  axis on top=true, clip=false,
+]
+  \fill[ruledBefore] (axis cs:0,4) rectangle (axis cs:1,4.50);
+  \fill[ruledNow] (axis cs:0,1.1559) rectangle (axis cs:1,4);
+  \fill[ruledBefore] (axis cs:0,0.35) rectangle (axis cs:1,1.1559);
+  \draw[thin, black!60] (axis cs:0,1.1559) -- (axis cs:1,1.1559);
+  \draw[thick, black] (axis cs:0,4) -- (axis cs:1,4);
+  \node[star, star points=5, star point ratio=2.25, fill=white, draw=white, line width=1.8pt, inner sep=3.35pt] at (axis cs:0.5,4) {};
+  \node[star, star points=5, star point ratio=2.25, fill=holdsK, draw=black, line width=0.85pt, inner sep=2.85pt] at (axis cs:0.5,4) {};
+  \node[font=\scriptsize, anchor=west, align=left] at (axis cs:1.15,3.95) {\textbf{$K^* = 4$}\\(exact)};
+  \node[font=\tiny, anchor=west, align=left] at (axis cs:1.15,2.25) {All $y<4$\\[-1pt]ruled out\\[-1pt]at $d=\infty$};
+\end{axis}
+\draw[densely dotted, thick, black!55] ([yshift=-0.272cm]m4.north east) -- ([yshift=-0.272cm]i4.north west);
+
+\begin{axis}[
+  name=m5, at={(0, 0cm)}, anchor=south west,
+  scale only axis, width=\mainW, height=\mainH,
+  xmode=log, xmin=8, xmax=1e6, ymin=0.35, ymax=4.50,
+  ytick={1,2,3,4}, ytick pos=left,
+  xtick={10,100,1000,10000,100000,1000000}, xtick pos=bottom, tick align=outside,
+  xticklabels={$10$,$10^2$,$10^3$,$10^4$,$10^5$,$10^6$},
+  xlabel={degree $d$}, xlabel style={font=\small},
+  tick label style={font=\scriptsize},
+  axis background/.style={fill=unknownK},
+  axis on top=true,
+]
+  \fill[ruledBefore] (axis cs:8,4) rectangle (axis cs:1e6,4.50);
+  \addplot[draw=none, fill=ruledBefore] coordinates {\lowerCoords} -- (axis cs:1e6,0.35) -- (axis cs:8,0.35) -- cycle;
+  \addplot[draw=none, fill=ruledNow] table[x=d, y=theorem] {figures/data_v0.30/bounds_curves.dat} -- (axis cs:1e6,4) -- (axis cs:8,4) -- cycle;
+  \draw[thick, black] (axis cs:8,4) -- (axis cs:1e6,4);
+  \addplot[thick, black] coordinates {\lowerCoords};
+  \draw[ruledBefore, line width=1.6pt] (axis cs:29984,1.00) -- (axis cs:1e6,1.00);
+  \filldraw[fill=ruledBefore, draw=black!50, thin] (axis cs:29984,1.00) circle (1.6pt);
+  \addplot[very thick, black] table[x=d, y=theorem] {figures/data_v0.30/bounds_curves.dat};
+  \addplot[thick, black, dashed] table[x=d, y=corollary] {figures/data_v0.30/bounds_curves.dat};
+  \node[font=\footnotesize, anchor=west, text=white] at (axis cs:10,3.70) {\hypersetup{linkcolor=white}\textbf{Ruled out: $K(d)\le G(d)$}};
+  \node[font=\fontsize{6pt}{7pt}\selectfont, anchor=west, text=white, inner sep=1pt] (cor5) at (axis cs:1.6e4,3.37) {\hypersetup{linkcolor=white}$4 - 4/\log d$ (Corollary~\ref{cor:log})};
+  \draw[-stealth, thin, white] (cor5.west) -- (axis cs:4.5e3,3.51);
+  \node[circle, draw=black, fill=white, line width=0.8pt, inner sep=1.1pt, font=\scriptsize\bfseries] at (axis cs:300,2.10) {A};
+  \node[font=\scriptsize, anchor=west, inner sep=1.5pt] (thml5e) at (axis cs:480,2.08) {$G(d)$ (Theorem~\ref{thm:upper})};
+  \draw[-stealth, thin] (thml5e.north west) -- (axis cs:550,2.68);
+  \node[font=\footnotesize, text=black!80] at (axis cs:6.0e4,1.62) {Not ruled out};
+\end{axis}
+\node[anchor=east, align=right, font=\scriptsize, inner sep=0pt] at ([xshift=-0.62cm]m5.west) {%
+  \textbf{(e) This paper}\\[2pt]
+  Zoom of \textbf{(A)}\\
+  $G(d)$ \& $4-4/\log d$%
+};
+\begin{axis}[
+  name=i5, at={(m5.south east)}, xshift=\infGap, anchor=south west,
+  scale only axis, width=\infW, height=\mainH,
+  xmin=0, xmax=1, ymin=0.35, ymax=4.50,
+  xtick={0.5}, xticklabels={$d=\infty$}, xticklabel style={font=\scriptsize}, xtick pos=bottom, tick align=outside,
+  ytick=\empty,
+  axis on top=true, clip=false,
+]
+  \fill[ruledBefore] (axis cs:0,4) rectangle (axis cs:1,4.50);
+  \fill[ruledBefore] (axis cs:0,0.35) rectangle (axis cs:1,4);
+  \draw[thick, black] (axis cs:0,4) -- (axis cs:1,4);
+  \node[star, star points=5, star point ratio=2.25, fill=white, draw=white, line width=1.8pt, inner sep=3.35pt] at (axis cs:0.5,4) {};
+  \node[star, star points=5, star point ratio=2.25, fill=holdsK, draw=black, line width=0.85pt, inner sep=2.85pt] at (axis cs:0.5,4) {};
+  \node[font=\scriptsize, anchor=west, align=left] at (axis cs:1.15,3.95) {\textbf{$K^* = 4$}\\(exact)};
+\end{axis}
+\draw[densely dotted, thick, black!55] ([yshift=-0.272cm]m5.north east) -- ([yshift=-0.272cm]i5.north west);
+\draw[thin] ([xshift=0.14cm, yshift=-3pt]m5.south east) -- ([xshift=0.21cm, yshift=3pt]m5.south east);
+\draw[thin] ([xshift=0.22cm, yshift=-3pt]m5.south east) -- ([xshift=0.29cm, yshift=3pt]m5.south east);
+
+\end{tikzpicture}
+\ifshortpaper
+\caption{Linear-scale zoom of region~\textbf{(A)} from Figure~\ref{fig:tldr} ($8 \le d \le 10^6$, linear $K(d)$ scale) and $d=\infty$, showing the 2002--2024 bounds in detail. \textbf{This paper (e):} solid \textbf{(A)}~$G(d)$ (Theorem~\ref{thm:upper}; certified values in Table~\ref{tab:compare}) and dashed $4-4/\log d$ (Corollary~\ref{cor:log}). The asymptotic bounds \textbf{(B)} and \textbf{(C)} of \cite{Gexpanded} appear in Figure~\ref{fig:tldr}.}
+\else
+\caption{Linear-scale zoom of region~\textbf{(A)} from Figure~\ref{fig:tldr} ($8 \le d \le 10^6$, linear $K(d)$ scale) and $d=\infty$, showing the 2002--2024 bounds in detail. \textbf{This paper (e):} solid \textbf{(A)}~$G(d)$ (Theorem~\ref{thm:upper}; certified values in Table~\ref{tab:compare}) and dashed $4-4/\log d$ (Corollary~\ref{cor:log}). Theorems~\ref{thm:three} and~\ref{thm:five} take effect at much larger degrees and appear in Figure~\ref{fig:tldr}.}
+\fi
+\label{fig:bounds}
+\end{figure}

@@ -1,0 +1,25 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.8\textwidth, height=6cm,
+  xmode=log, xmin=8, xmax=1e6, ymin=0, ymax=22,
+  xlabel={degree $d$}, ylabel={$(4-G(d))\log d$},
+  xtick={10,100,1000,10000,100000,1000000},
+  ytick={0,4,8,12,16,20},
+  tick label style={font=\footnotesize}, label style={font=\small},
+]
+\addplot[ruledNow, line width=1.6pt] table[x=d, y=gap] {figures/fig_gapconst_data_v0.10.dat};
+\addplot[only marks, mark=*, mark size=1.8pt, black] table[x=d, y=gap] {figures/fig_gapconst_data_v0.10_dots.dat};
+\draw[thick, dashed] (axis cs:8,4) -- (axis cs:1e6,4);
+\draw[thick, dotted] (axis cs:8,19.7392088) -- (axis cs:1e6,19.7392088);
+\node[font=\footnotesize, anchor=north east] at (axis cs:9e5,3.7) {$4$: Corollary~\ref{cor:log}};
+\node[font=\footnotesize, anchor=north east] at (axis cs:9e5,19.2) {$2\pi^2$: the limit as $d\to\infty$};
+\node[font=\footnotesize, anchor=south east] at (axis cs:700,9.2) {$G(d)$ (Theorem~\ref{thm:upper})};
+\node[font=\footnotesize, anchor=north west, inner sep=1.5pt] (t2dot) at (axis cs:1.8e4,7.8) {certified bounds (Table~\ref{tab:compare})};
+\draw[-stealth, thin] (t2dot.north west) -- (axis cs:1e4,9.67);
+\end{axis}
+\end{tikzpicture}
+\caption{The number $(4-G(d))\log d$ for $8\le d\le10^6$, where $G(d)$ is the infimum of \eqref{eq:G} (Theorem~\ref{thm:upper} and Proposition~\ref{prop:limit}). Since $K(d)\le G(d)$, Theorem~\ref{thm:upper} gives $K(d)\le4-h/\log d$, where $h$ is the height of the curve at $d$. The curve is computed in floating point. The dots are $(4-T)\log d$, where $T$ is the entry in the column ``$G(d)\le$'' of Table~\ref{tab:compare} at $d=8$, $100$, $10^4$, $10^6$; since $G(d)\le T$, each dot lies on or below the curve. The dashed line is the constant $4$ of Corollary~\ref{cor:log}; the curve lies above it at every $d\ge8$ (Remark~\ref{rem:weaker}), by less than $0.05$ at $d=8$ (Remark~\ref{rem:range}), and tends to $2\pi^2$ (dotted line) as $d\to\infty$ (Proposition~\ref{prop:limit}).}
+\label{fig:gapconst}
+\end{figure}

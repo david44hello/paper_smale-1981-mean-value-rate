@@ -1,0 +1,61 @@
+
+\section{Notation and tools}\label{sec:tools}
+
+\subsection{Notation}
+Throughout, $\log$ is the natural logarithm, $\D$ is the open unit disc, \ifshortpaper\else$\T$ is the unit circle, \fi$\D_y$ is the open disc of radius $y>0$ about $0$, and $\widehat\C:=\C\cup\{\infty\}$ is the Riemann sphere. A \emph{Jordan domain} is a domain in $\widehat\C$ whose boundary is a Jordan curve. A function is \emph{univalent} if it is meromorphic and injective, and a \emph{conformal map} of a domain $D$ onto a domain $D'$ is a univalent function on $D$ with image $D'$.
+
+\subsection{The Gr\"otzsch ring function}\label{ssec:mu}
+Recall the complete elliptic integral $\mathcal K$ and the function $\mu$ of \eqref{eq:mu}. As usual, $r':=\sqrt{1-r^2}$ is the \emph{complementary modulus} of $r$, and $\mathcal K'(r):=\mathcal K(r')$ for $0<r<1$, so that $\mu(r)=\frac\pi2\,\mathcal K'(r)/\mathcal K(r)$.
+
+\begin{lemma}\label{lem:mu}
+\textup{(a)} The function $\mu$ is strictly decreasing and maps $(0,1)$ onto $(0,\infty)$.
+\textup{(b)} For $0<r<1$ we have $\mu(r)\,\mu(r')=\pi^2/4$.
+\textup{(c)} For $0<s<1$ we have $\mu(s)<\log(4/s)$.
+\end{lemma}
+
+\begin{proof}
+(a) For fixed $t\in(0,1)$ the integrand in \eqref{eq:mu} is continuous and strictly increasing in $r$. Hence $\mathcal K$ is strictly increasing on $(0,1)$. It is continuous, and $\mathcal K(r)\to\pi/2$ as $r\to0$, by dominated convergence (for any $r_1\in(0,1)$, the integrand at $r_1$ is an integrable majorant on $(0,r_1]$); and $\mathcal K(r)\to\int_0^1dt/(1-t^2)=\infty$ as $r\to1$, by monotone convergence. So $\mathcal K'$ is continuous and strictly decreasing, from $\infty$ to $\pi/2$, and the quotient $\mu=\frac\pi2\,\mathcal K'/\mathcal K$ is continuous and strictly decreasing, from $\infty$ to $0$. (b) The complementary modulus of $r'$ is $r$, so
+\[
+\mu(r')\ =\ \frac{\pi}{2}\,\frac{\mathcal K(r)}{\mathcal K(r')}\ =\ \frac{\pi}{2}\,\frac{\mathcal K(r)}{\mathcal K'(r)} ;
+\]
+multiplying by $\mu(r)$ gives (b). (c) By \cite[(19.9.5)]{DLMF}, for $0<k<1$ and $k'=\sqrt{1-k^2}$,
+\[
+\log\frac{(1+\sqrt{k'})^2}{k}\ <\ \frac{\pi\,\mathcal K'(k)}{2\,\mathcal K(k)}\ <\ \log\frac{2(1+k')}{k} .
+\]
+By \cite[(19.2.4), (19.2.8), (19.2.9)]{DLMF}, the functions written $K$ and $K'$ there are our $\mathcal K$ and $\mathcal K'$; so the middle term is $\mu(k)$. Since $k'<1$, we have $2(1+k')<4$, and (c) follows.
+\end{proof}
+
+Both bounds in the proof of (c) are $\log(4/k)+O(k^2)$ as $k\to0$, so $\mu(r)=\log(4/r)+O(r^2)$ as $r\to0$; with (b), $\mu(r)=\pi^2/(4\mu(r'))\sim\pi^2/\bigl(2\log\frac{16}{1-r^2}\bigr)$ as $r\to1$.
+
+\ifshortpaper\else
+\subsection{Green functions, harmonic measure and extremal distance}\label{ssec:green-hm}
+Let $D\subset\widehat\C$ be a domain and $a\in D$. The \emph{Green function} of $D$ with pole at $a$, when it exists, is the smallest positive harmonic function $g_D(\cdot,a)$ on $D\setminus\{a\}$ for which $g_D(z,a)+\log|z-a|$ is harmonic near $a$ (if $a=\infty$: for which $g_D(z,\infty)-\log|z|$ is harmonic near $\infty$). It exists for every domain that occurs in this paper. If $u$ is positive and harmonic on $D\setminus\{a\}$, has this singularity at $a$, and tends to $0$ at every point of $\partial D$, then $u=g_D(\cdot,a)$, by the maximum principle. For example, $g_\D(z,0)=\log(1/|z|)$. Green functions are conformally invariant: if $f$ maps $D$ conformally onto $D'$, then $g_{D'}(f(z),f(a))=g_D(z,a)$.
+
+For a Borel set $\Sigma\subset\partial D$ and $z\in D$, the \emph{harmonic measure} $\omega(z,\Sigma,D)$ is the value at $z$ of the Perron solution of the Dirichlet problem in $D$ whose boundary function is $1$ on $\Sigma$ and $0$ on $\partial D\setminus\Sigma$.
+
+Let $A$ and $B$ be subsets of the closure of $D$ in $\widehat\C$. A \emph{curve in $D$ from $A$ to $B$} is a locally rectifiable curve $\gamma\colon(0,1)\to D$ such that $\gamma(t)$ tends to a point of $A$ as $t\to0$ and to a point of $B$ as $t\to1$. The sets $A$ and $B$ may lie in $D$ or on its boundary. For a Borel function $\rho\ge0$ on $D\setminus\{\infty\}$ let $L_\rho$ be the infimum of the lengths $\int_\gamma\rho\,|dz|$ of the curves $\gamma$ in $D$ from $A$ to $B$ (the integral is over the part of $\gamma$ in $\C$), and let $A_\rho:=\iint_{D\setminus\{\infty\}}\rho^2\,dx\,dy$. The \emph{extremal distance} between $A$ and $B$ in $D$ is
+\[
+\operatorname{ext}_D(A,B)\ :=\ \sup_\rho\frac{L_\rho^2}{A_\rho},
+\]
+the supremum being over all $\rho$ with $0<A_\rho<\infty$. It does not decrease when $A$, $B$ or $D$ is replaced by a subset, since fewer curves are then admitted. It is conformally invariant: if $f$ maps $D$ conformally onto $D'$ and extends to a homeomorphism of $\overline D$ onto $\overline{D'}$, then $\operatorname{ext}_{D'}(f(A),f(B))=\operatorname{ext}_D(A,B)$. See \cite[Ch.~IV]{GarnettMarshall2005} for these notions.
+\fi
+
+\subsection{Transfinite diameter and capacity}\label{ssec:capacity}
+For a bounded infinite set $A\subset\C$ and $n\ge2$ let
+\begin{equation}\label{eq:tdiam}
+d_n(A)\ :=\ \sup\Bigl\{\prod_{1\le j<k\le n}|z_j-z_k|^{2/(n(n-1))}:\ z_1,\dots,z_n\in A\Bigr\}.
+\end{equation}
+Since the product is continuous in $z_1,\dots,z_n$, we have $d_n(A)=d_n(\overline A)$. The sequence $d_n(\overline A)$ decreases \cite[Theorem~5.5.2]{Ransford1995}, and its limit $d_\infty(A)=d_\infty(\overline A)$ is the \emph{transfinite diameter} of $A$. By the Fekete--Szeg\H{o} theorem, the transfinite diameter of an infinite compact set $Q$ equals its logarithmic capacity $\operatorname{cap}(Q)$ (\cite[p.~146]{Betsakos2013}, \cite[Theorem~5.5.2]{Ransford1995}). If $Q\subset\C$ is compact and connected, has more than one point and has connected complement, and $\Phi$ is a conformal map of $\{|u|>1\}\cup\{\infty\}$ onto $\widehat\C\setminus Q$ with $\Phi(\infty)=\infty$, then $\Phi(u)=a\,u+O(1)$ as $u\to\infty$ and $\operatorname{cap}(Q)=|a|$ \cite[Theorem~5.2.3 and Corollary~5.2.2]{Ransford1995}.
+
+\subsection{A theorem of Betsakos}
+The proof of Theorem~\ref{thm:upper} rests on the following theorem.
+
+\begin{theorem}[{\cite[Theorem~1.1]{Betsakos2013}}]\label{thm:betsakos}
+Let $f$ be a nonconstant bounded holomorphic function in $\D$ with $f(0)=0$. Then
+\[
+|f(w)|\ \le\ 4\,d_\infty(f(\D))\,e^{-\mu(|w|)},\qquad w\in\D .
+\]
+Equality holds for some $w\in\D\setminus\{0\}$ if and only if $f$ maps $\D$ conformally onto a domain bounded by an ellipse so that $0$ and $w$ are mapped onto the foci of the ellipse.
+\end{theorem}
+
+In \cite{Betsakos2013} the transfinite diameter is written $d$. At $w=0$ the right-hand side is read as $0$. As $|w|\to0$ the right-hand side is $d_\infty(f(\D))\,|w|\,(1+O(|w|^2))$, and as $|w|\to1$ it tends to $4\,d_\infty(f(\D))$. Letting $w\to0$ gives $|f'(0)|\le d_\infty(f(\D))$; for a conformal map $f$ this is the classical inequality between the conformal radius $|f'(0)|$ and the capacity of $\overline{f(\D)}$.

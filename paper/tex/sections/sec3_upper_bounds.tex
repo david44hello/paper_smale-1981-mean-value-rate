@@ -1,0 +1,182 @@
+
+\section{The upper bounds}\label{sec:upper}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Fix $d\ge2$ and $0<y<1$, and let $p$ be a polynomial of degree $d$ with $p(0)=0$ and $p'(0)\ne0$. We show that $S(p)\le(4/y)\,e^{-\mu(y^{1/d})}$; taking the supremum over $p$ gives $K(d)\le(4/y)\,e^{-\mu(y^{1/d})}$ for every $y\in(0,1)$, and taking the infimum over $y\in(0,1)$ gives $K(d)\le G(d)$.
+
+\emph{Normalization.} If $p(c)=0$ for some critical point $c$ of $p$, then $S(p)=0$ and there is nothing to prove. Otherwise the least modulus of a critical value of $p$ is positive, and dividing $p$ by it changes neither the critical points nor $S(p)$. So we may assume that this least modulus is $1$, and we fix a critical point $\zeta_m$ with $|p(\zeta_m)|=1$. Then $S(p)>0$, and $\zeta_m\ne0$ because $p'(0)\ne0$.
+
+\emph{The inverse branch.} The disc $\D$ contains no critical value of $p$, and $p$ is a covering map over the complement of its critical values. Since $\D$ is simply connected and $p(0)=0$, there is a branch $F$ of $p^{-1}$ on $\D$ with $F(0)=0$. Since $p(F(w))=w$, the branch $F$ is univalent and $F'(0)=1/p'(0)$. By the definition of $S(p)$, at the critical point $\zeta_m$,
+\begin{equation}\label{eq:S-S1}
+S(p)\ \le\ \frac{|p(\zeta_m)|}{|\zeta_m\,p'(0)|}\ =\ \frac{|F'(0)|}{|\zeta_m|}.
+\end{equation}
+
+\emph{The domain $E_y$.} Let $V:=F(\D_y)$. It is a Jordan domain bounded by the analytic curve $F(\partial\D_y)$, it contains $F(0)=0$, and its closure $F(\overline{\D_y})$ lies in $F(\D)$. The point $\zeta_m$ is not in $F(\D)$, since $|p(\zeta_m)|=1$ while $p(F(\D))=\D$; so $\zeta_m\notin\overline V$. Let $x(z):=-\zeta_m/z$, a M\"obius involution of $\widehat\C$, and let
+\[
+E_y\ :=\ x\bigl(\widehat\C\setminus\overline V\bigr).
+\]
+Then $E_y$ is a Jordan domain bounded by $x(\partial V)$. It is bounded, since $x^{-1}(\infty)=0\in V$, and it contains $x(\infty)=0$ and $x(\zeta_m)=-1$.
+
+\emph{The capacity of $\overline{E_y}$.} The map $\Phi(u):=x(F(y/u))$ is a conformal map of $\{|u|>1\}\cup\{\infty\}$ onto $\widehat\C\setminus\overline{E_y}=x(V)$ with $\Phi(\infty)=\infty$. Since $F(w)=F'(0)\,w+O(w^2)$ as $w\to0$,
+\[
+\Phi(u)\ =\ -\frac{\zeta_m}{y\,F'(0)}\,u+O(1),\qquad u\to\infty .
+\]
+So the logarithmic capacity of $\overline{E_y}$ is $\operatorname{cap}(\overline{E_y})=|\zeta_m|/(y\,|F'(0)|)$ (Section~\ref{ssec:capacity}), and by \eqref{eq:S-S1}
+\begin{equation}\label{eq:capE}
+\operatorname{cap}(\overline{E_y})\ \le\ \frac{1}{y\,S(p)} .
+\end{equation}
+
+\emph{A bound for $|\xi|$.} Let $f$ be a conformal map of $\D$ onto $E_y$ with $f(0)=0$, and let $\xi:=f^{-1}(-1)$; then $\xi\ne0$. Put
+\[
+P(w)\ :=\ w^d\,p\bigl(x(f(w))\bigr),\qquad w\in\D .
+\]
+The map $x\circ f$ sends $\D$ onto $\widehat\C\setminus\overline V$; its only pole is at $w=0$, and that pole is simple. Since $p$ has degree $d$, the singularity of $P$ at $0$ is removable, so $P$ is holomorphic in $\D$. As $|w|\to1$, the distance from $f(w)$ to $\partial E_y$ tends to $0$. Since the compact set $\partial E_y$ does not contain $0$, the map $x$ is uniformly continuous on a neighborhood of $\partial E_y$; hence the distance from $x(f(w))$ to $x(\partial E_y)=\partial V$ tends to $0$. On $\partial V=F(\partial\D_y)$ we have $|p|=y$; as $p$ is uniformly continuous on a compact neighborhood of $\partial V$ and $|w|^d<1$, we get $\limsup_{|w|\to1}|P(w)|\le y$. By the maximum principle, $|P|\le y$ in $\D$. At $w=\xi$ we have $x(f(\xi))=x(-1)=\zeta_m$, so $|\xi|^d=|\xi|^d\,|p(\zeta_m)|=|P(\xi)|\le y$, that is,
+\begin{equation}\label{eq:xi}
+|\xi|\ \le\ y^{1/d}.
+\end{equation}
+
+\emph{Betsakos's theorem.} The function $f$ is nonconstant, bounded and holomorphic in $\D$, with $f(0)=0$. Theorem~\ref{thm:betsakos} at $w=\xi$ gives
+\[
+1\ =\ |f(\xi)|\ \le\ 4\,d_\infty(E_y)\,e^{-\mu(|\xi|)}.
+\]
+By Section~\ref{ssec:capacity}, $d_\infty(E_y)=d_\infty(\overline{E_y})=\operatorname{cap}(\overline{E_y})$, the second equality by the Fekete--Szeg\H{o} theorem. With \eqref{eq:capE},
+\begin{equation}\label{eq:betsakos-applied}
+e^{\mu(|\xi|)}\ \le\ 4\operatorname{cap}(\overline{E_y})\ \le\ \frac{4}{y\,S(p)} .
+\end{equation}
+
+\emph{Conclusion.} The function $\mu$ is strictly decreasing (Lemma~\ref{lem:mu}(a)), so \eqref{eq:xi} gives $\mu(y^{1/d})\le\mu(|\xi|)$. With \eqref{eq:betsakos-applied}, $\mu(y^{1/d})\le\log\bigl(4/(y\,S(p))\bigr)$, that is, $S(p)\le(4/y)\,e^{-\mu(y^{1/d})}$.
+\end{proof}
+
+\begin{remark}[Related results]\label{rem:credits}
+Inequality \eqref{eq:xi} is a case of the Bernstein--Walsh inequality, which is called Bernstein's lemma in \cite[Theorem~5.5.7(a)]{Ransford1995}. For the compact set $\overline V$, that inequality reads $|p(\zeta_m)|\le\max_{\overline V}|p|\cdot e^{d\,g(\zeta_m)}$, where $g$ is the Green function of $\widehat\C\setminus\overline V$ with pole at $\infty$; here $\max_{\overline V}|p|=y$ and $|p(\zeta_m)|=1$. \ifshortpaper Write $g_\Omega(\cdot,a)$ for the Green function of a domain $\Omega$ with pole at $a$ \cite[Definition~4.4.1]{Ransford1995}; conformal maps preserve Green functions \cite[Theorem~4.4.4]{Ransford1995}, and $g_{\D}(w,0)=\log(1/|w|)$. \fi By conformal invariance under $x$ and then under $f$, we have $g(\zeta_m)=g_{E_y}(-1,0)=g_{\D}(\xi,0)=\log(1/|\xi|)$, so the inequality is \eqref{eq:xi}.
+
+Inequality \eqref{eq:xi} is also a special case of an inequality of Dubinin for meromorphic functions and Green functions \cite[Theorem~1]{Dubinin2008}, \cite[(1.27), pp.~618\nobreakdash--619]{Dubinin2012}\ifshortpaper; the reduction is written out in \cite[Remark~3.1]{Gexpanded}. \else. In \cite[Theorem~1]{Dubinin2008}, take the two domains (written $D$ and $G$ there, denoted $D$ and $\Omega'$ here) to be $D=\widehat\C\setminus\overline V$ and $\Omega'=\widehat\C\setminus\overline{\D_y}$, the point $w_0$ to be $\infty$, and the meromorphic function to be $p$. The hypotheses on this function are that it takes the value $w_0$ in $D$ and that all its limit values at the boundary of $D$ lie outside $\Omega'$; they hold, since $p(\infty)=\infty$ and $|p|=y$ on $\partial V$. (They do not require $p(D)\subset\Omega'$, which fails when $d\ge2$.) As $1/p$ has a zero of order $d$ at $\infty$ and no other zero, Dubinin's inequality at $z=\zeta_m$, where $|p|=1$, reads $\log(1/y)\le d\,g(\zeta_m)$, which is again \eqref{eq:xi}. \fi According to \cite[p.~619]{Dubinin2012}, Dubinin's inequality was first obtained by Mityuk \cite{Mityuk1983}, under slightly different conditions on the function.
+
+Capacity has entered this problem before. The proof of Dubinin's upper bound for $K(d)$ uses condenser capacities \cite{Dubinin2024}; Crane's bound comes from estimates for the logarithmic capacity of a connected set containing three given points \cite{Crane2007}; and Jatar and Ng \cite{JatarNgDual2026} use a Koebe-type theorem of Cunningham (stated in \cite[Theorem~8]{JatarNgDual2026}) on univalent functions whose image has bounded capacity. What is new in Theorem~\ref{thm:upper} is the combination of the Bernstein--Walsh inequality with the theorem of Betsakos (Theorem~\ref{thm:betsakos}), applied to the domain $E_y$.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:log}]
+Let $d\ge8$ and put
+\[
+\ell:=\log d,\quad L:=\frac{1}{4\ell},\quad y:=e^{-L},\quad r:=y^{1/d}=e^{-L/d},\quad r':=\sqrt{1-r^2}=\sqrt{1-e^{-2L/d}} .
+\]
+
+\emph{Step 1: a bound without elliptic integrals.} Lemma~\ref{lem:mu}(a) and (c) at $s=r'$ give $0<\mu(r')<\log(4/r')$. With Lemma~\ref{lem:mu}(b),
+\[
+\mu(r)\ =\ \frac{\pi^2}{4\,\mu(r')}\ >\ \frac{\pi^2}{4\log(4/r')} ,
+\]
+and \eqref{eq:G} and Theorem~\ref{thm:upper} with this $y$ give
+\begin{equation}\label{eq:M}
+K(d)\ \le\ G(d)\ \le\ 4e^{L}e^{-\mu(r)}\ <\ M(d)\ :=\ 4\exp\Bigl(L-\frac{\pi^2}{4\log(4/r')}\Bigr).
+\end{equation}
+It remains to show $M(d)\le4-4/\ell$.
+
+\emph{Step 2: the degrees $8\le d\le20$.} For each of these thirteen degrees, interval arithmetic gives $M(d)<4-4/\log d$ (Table~\ref{tab:finite}); the smallest margin is $0.0173$, at $d=8$.
+
+\emph{Step 3: the degrees $d\ge21$.} Since $1-e^{-t}\ge t-t^2/2$ for $t\ge0$, the choice $t=2L/d$ gives $r'^2\ge(2L/d)(1-L/d)$. Hence $\log(4/r')=\frac12\log(16/r'^2)\le\Lambda/2$, where
+\[
+\Lambda\ :=\ \log\frac{8d}{L\,(1-L/d)}\ =\ \ell+\log(32\ell)-\log(1-L/d),
+\]
+and \eqref{eq:M} gives $M(d)\le4\exp\bigl(L-\pi^2/(2\Lambda)\bigr)$. So $M(d)\le4(1-1/\ell)$ follows from
+\begin{equation}\label{eq:star}
+\frac{\pi^2}{2\Lambda}\ \ge\ \frac{1}{4\ell}-\log\Bigl(1-\frac1\ell\Bigr).
+\end{equation}
+We bound both sides, using $\ell\ge\log21>3.04$. Since $-\log(1-s)\le s/(1-s)$ for $0<s<1$, and $\ell\ge3$, we have $-\log(1-1/\ell)\le1/(\ell-1)\le1.5/\ell$; hence the right-hand side of \eqref{eq:star} is at most $1.75/\ell$. Next, the function $\ell\mapsto\log(32\ell)/\ell$ has derivative $(1-\log(32\ell))/\ell^2<0$ for $\ell\ge1$, so it decreases there, and its value at $\ell=\log21$ is $1.5040\ldots<1.52$; hence $\log(32\ell)\le1.52\,\ell$. Moreover, $L/d=1/(4\ell d)\le1/(4\cdot3.04\cdot21)<0.0042$, so that $-\log(1-\nobreak L/d)\le-\log(1-0.0042)<0.005<0.002\,\ell$. Therefore $\Lambda\le(1+1.52+0.002)\,\ell<2.53\,\ell$, and the left-hand side of \eqref{eq:star} is at least $\pi^2/(5.06\,\ell)>1.95/\ell$.
+Since $1.95/\ell>1.75/\ell$, inequality \eqref{eq:star} holds. With \eqref{eq:M}, $K(d)\le G(d)<M(d)\le4-4/\ell$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Step 2 of the proof of Corollary~\ref{cor:log}: $M(d)$ of \eqref{eq:M} against $4-4/\log d$, in interval arithmetic. Upper bounds for $M(d)$ are rounded up and lower bounds for $4-4/\log d$ are rounded down, to five decimal places; the margin is the difference of these two columns.}\label{tab:finite}
+\begin{tabular}{rccc}
+\toprule
+$d$ & $M(d)\le$ & $4-4/\log d\ \ge$ & margin $\ge$\\
+\midrule
+ 8 & 2.05907 & 2.07640 & 0.01733\\
+ 9 & 2.08862 & 2.17952 & 0.09090\\
+10 & 2.11417 & 2.26282 & 0.14865\\
+11 & 2.13661 & 2.33187 & 0.19526\\
+12 & 2.15656 & 2.39028 & 0.23372\\
+13 & 2.17447 & 2.44051 & 0.26604\\
+14 & 2.19069 & 2.48430 & 0.29361\\
+15 & 2.20549 & 2.52292 & 0.31743\\
+16 & 2.21907 & 2.55730 & 0.33823\\
+17 & 2.23162 & 2.58817 & 0.35655\\
+18 & 2.24326 & 2.61609 & 0.37283\\
+19 & 2.25410 & 2.64150 & 0.38740\\
+20 & 2.26424 & 2.66476 & 0.40052\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[The earlier bounds]\label{rem:earlier}
+At every degree $d\ge8$, the bound of Corollary~\ref{cor:log} is below the bounds of Crane, of Fujikawa and Sugawa, of Conte, Fujikawa and Lakic, of Beardon, Minda and Ng, and of Dubinin, and below Crane's numerical bounds at nine degrees.
+\begin{itemize}
+\item[(a)] Crane proved $K(d)<4-2.263/\sqrt d$ for $d\ge8$ \cite{Crane2007}. The function $\sqrt d/\log d$ attains its minimum over $d>1$ at $d=e^2$, where it equals $e/2$. Hence $4/\log d\ge2e/\sqrt d>2.263/\sqrt d$.
+\item[(b)] The bound of Fujikawa and Sugawa \cite[Theorem~1, p.~97]{FujikawaSugawa2006} is
+\[
+K(d)\ \le\ \frac{4\bigl(1+(d-2)\,q\bigr)}{d+1}\ =\ 4-\frac{4\bigl((d-2)(1-q)+2\bigr)}{d+1},\qquad q:=4^{-1/(d-1)}.
+\]
+ Since $1-q\le(\log4)/(d-1)$, the bracket in the numerator satisfies $(d-2)(1-q)+2<\log4+2<3.39$. The function $d\mapsto(d+1)/\log d$ increases for $d\ge4$, and at $d=8$ it equals $9/\log8>4.32>3.39$. So the subtracted fraction is less than $4\cdot3.39/(d+1)<4/\log d$ for $d\ge8$. Hence $4-4/\log d$ is smaller than the bound of Fujikawa and Sugawa.
+\item[(c)] The bounds $4(d-1)/(d+1)$ of Conte, Fujikawa and Lakic \cite{ConteFujikawaLakic2007}, $4^{(d-2)/(d-1)}=4q$ of Beardon, Minda and Ng \cite{BeardonMindaNg}, and $\frac{d-1}{d}\,4q$ of Dubinin \cite{Dubinin2006,Dubinin2024} are all at least the bound of Fujikawa and Sugawa, since the three differences are $4(d-2)(1-q)/(d+1)\ge0$ (as $q\le1$), $4(3q-1)/(d+1)>0$ (as $q\ge1/2$ for $d\ge3$) and $4\bigl((2d-1)q-d\bigr)/\bigl(d(d+1)\bigr)>0$ (as $q\ge4^{-1/7}>0.8>d/(2d-1)$ for $d\ge8$). (Fujikawa and Sugawa compare the first two in \cite[Remark~(i), p.~97]{FujikawaSugawa2006}.) Hence, by (b), $4-4/\log d$ is also smaller than these three bounds.
+\item[(d)] The numerical bounds of Crane at the nine degrees $d=8,9,10,11,12,16,25,100,10^4$ \cite{Crane2007} are $3.124$, $3.150$, $3.169$, $3.188$, $3.208$, $3.271$, $3.365$, $3.621$, $3.955$. Each exceeds $4-4/\log d$ at the same degree by more than $0.389$; the smallest difference is at $d=10^4$.
+\end{itemize}
+\end{remark}
+
+\begin{remark}[The infimum $G(d)$ and the best choice of $y$]\label{rem:weaker}
+For every $d\ge8$ the proof of Corollary~\ref{cor:log} gives
+\[
+G(d)\ =\ \inf_{0<y<1}\frac{4}{y}\,e^{-\mu(y^{1/d})}\ <\ M(d)\ \le\ 4-\frac{4}{\log d}.
+\]
+Table~\ref{tab:compare} shows at four degrees how far $G(d)$ (evaluated at a value of $y$ close to the best one) lies below $4-4/\log d$, and Proposition~\ref{prop:limit} below shows that the difference $(4-4/\log d)-G(d)$ is asymptotic to $(2\pi^2-4)/\log d$ (Figure~\ref{fig:gapconst}). By that proposition, Theorem~\ref{thm:upper} gives $\liminf_{d\to\infty}{(4-K(d))\log d}\ge2\pi^2$, while Corollary~\ref{cor:log} gives $(4-K(d))\log d>4$. \ifshortpaper\else Theorem~\ref{thm:three} gives more for large $d$: $(4-K(d))\log d$ tends to infinity.\fi
+\end{remark}
+
+
+\begin{proposition}\label{prop:limit}
+Let $G(d):=\inf_{0<y<1}(4/y)\,e^{-\mu(y^{1/d})}$ be the bound of \eqref{eq:G}. Then $(4-G(d))\log d\to2\pi^2$ as $d\to\infty$. More precisely,
+\begin{align*}
+(4-G(d))\log d&\ \ge\ 2\pi^2-O\Bigl(\frac{\log\log d}{\log d}\Bigr)\quad(d\to\infty),\\
+(4-G(d))\log d&\ \le\ \frac{2\pi^2}{1-\pi^2/(d\log^2d)}\quad(d\ge8).
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+Let $d\ge8$. Write $\ell:=\log d$ and $y=e^{-L}$ with $L>0$, and put $r:=e^{-L/d}$, $r':=\sqrt{1-r^2}$. Write $\beta_d(L):=4\exp(L-\mu(r))$, so that $G(d)=\inf_{L>0}\beta_d(L)$. By Lemma~\ref{lem:mu}(b), $\mu(r)=\pi^2/(4\mu(r'))$.
+
+\emph{The lower bound for $(4-G(d))\log d$.} Take $L:=\pi^2/(2\ell^2)$. As in Step~3 of the proof of Corollary~\ref{cor:log}, $\mu(r')<\log(4/r')\le\Lambda/2$ with $\Lambda:=\log\bigl(8d/(L(1-L/d))\bigr)=\ell+2\log\ell+O(1)$. Hence $\log(G(d)/4)\le L-\pi^2/(2\Lambda)=-\pi^2/(2\ell)+O(\log\ell/\ell^2)$, and $(4-G(d))\,\ell\ge2\pi^2-O(\log\ell/\ell)$.
+
+\emph{The upper bound for $(4-G(d))\log d$.} We show that for every $L>0$,
+\[
+\beta_d(L)\ \ge\ 4\exp\Bigl(-\frac{\pi^2}{2\ell-2\pi^2/(\ell d)}\Bigr);
+\]
+the denominator is positive, since $d\log^2d\ge8\log^28>\pi^2$.
+
+For $0<L<2$ we first bound $\mu(r')$ from below, and so $\mu(r)$ from above. The left inequality of \cite[(19.9.5)]{DLMF} (displayed in the proof of Lemma~\ref{lem:mu}(c)) at $k=r'$, whose complementary modulus is $r$, gives $\mu(r')>\log(4/r')-2\log\bigl(2/(1+\nobreak\sqrt r)\bigr)\ge\log(4/r')-L/d$: indeed $\sqrt r=e^{-L/(2d)}\ge1-L/(2d)$, so $2/(1+\nobreak\sqrt r)\le1/(1-\sigma)$ with $\sigma:=L/(4d)\le\frac12$, and $-\log(1-\sigma)\le2\sigma$ for $0\le\sigma\le\frac12$. Also $r'^2=1-e^{-2L/d}\le2L/d$, so $\log(4/r')\ge\frac12\log(8d/L)$. Hence
+\[
+4\mu(r')\ >\ \Delta_L\ :=\ 2\log\frac{8d}L-\frac{4L}d .
+\]
+As $0<L<2$, we have $\Delta_L>2\log(4d)-8/d>0$. Since $4\mu(r')>\Delta_L>0$, we get $\mu(r)=\pi^2/(4\mu(r'))<\pi^2/\Delta_L$, and $\beta_d(L)$ exceeds $4\exp(L-\pi^2/\Delta_L)$.
+
+There are three cases.
+
+(a) $L\ge2$. Lemma~\ref{lem:mu}(c) at $s=r$ gives $e^{-\mu(r)}>r/4$, so $\beta_d(L)$ exceeds $e^{(1-1/d)L}\ge e^{7/4}>4$.
+
+(b) $\pi^2/(2\ell)\le L<2$. Then $\Delta_L>2\log(4d)-8/d>2\ell$, so $L-\pi^2/\Delta_L>0$ and $\beta_d(L)$ exceeds~$4$.
+
+(c) $0<L<\min(2,\pi^2/(2\ell))$. Then $\log(8d/L)>\ell+\log(16\ell/\pi^2)\ge\ell$ and $4L/d<2\pi^2/(\ell d)$, so $\Delta_L>2\ell-2\pi^2/(\ell d)>0$, and $\beta_d(L)$ exceeds $4\exp\bigl(-\pi^2/(2\ell-2\pi^2/(\ell d))\bigr)$.
+
+In cases (a) and (b), $\beta_d(L)$ exceeds $4$, so in all three cases $\beta_d(L)$ is at least the last bound of case (c), and so is $G(d)$:
+\[
+G(d)\ \ge\ 4\exp\Bigl(-\frac{\pi^2}{2\ell-2\pi^2/(\ell d)}\Bigr).
+\]
+With $1-e^{-t}\le t$ for $t\ge0$ this gives the second inequality of the proposition, whose right-hand side tends to $2\pi^2$. With the lower bound, $(4-G(d))\log d\to2\pi^2$.
+\end{proof}
+
+\input{sections/fig_gapconst}
+
+
+\begin{remark}[The range $d\ge8$, and bounds for $\mu$]\label{rem:range}
+\ifshortpaper\looseness=1 \fi Theorem~\ref{thm:upper} does not give Corollary~\ref{cor:log} at $d=7$: the number $G(7)$ of \eqref{eq:G} lies between $2.0190$ and $2.0191$, while $4-4/\log7<1.9445$. It does give $K(7)\le G(7)<2.0191$; at $d=7$ the smallest of the bounds quoted in the Introduction is $2.4842\ldots$, that of Fujikawa and Sugawa. At $d=8$, the number $G(8)$ lies between $2.0549$ and $2.0550$; so $(4-G(8))\log8$, the left end of the curve in Figure~\ref{fig:gapconst}, is less than $4.045$.
+
+The bounds $2.0190$ and $2.0191$ for $G(7)$, and $2.0549$ and $2.0550$ for $G(8)$, are computed in interval arithmetic, with upper and lower bounds for $\mu$ from the arithmetic-geometric mean. For $0<k<1$ let $a_0=1$, $b_0=k$, $a_{n+1}=(a_n+b_n)/2$, $b_{n+1}=\sqrt{a_nb_n}$ \cite[(19.8.1)]{DLMF}. By the inequality between the arithmetic and the geometric mean, $b_n\le b_{n+1}\le a_{n+1}\le a_n$ and $a_{n+1}-b_{n+1}\le a_{n+1}-b_n=(a_n-b_n)/2$; so the two sequences have a common limit $\operatorname{agm}(1,k)$, and $b_n\le\operatorname{agm}(1,k)\le a_n$ for every $n$. By \cite[(19.8.5)]{DLMF}, $\mathcal K(k)=\pi/(2\operatorname{agm}(1,k'))$, so $\mu(r)=\pi\operatorname{agm}(1,r')/(2\operatorname{agm}(1,r))$. With $\beta_d(L)$ as in the proof of Proposition~\ref{prop:limit}, defined by the same formula for $d=7$, the upper bounds hold because $\beta_8(0.12766)<2.0550$ and $\beta_7(0.13621)<2.0191$. For the lower bounds, first let $L\ge1$: Lemma~\ref{lem:mu}(c) gives $e^{-\mu(e^{-L/d})}>e^{-L/d}/4$, so $\beta_d(L)>e^{(d-1)L/d}\ge e^{6/7}>2.35$. On an interval $L_1<L\le L_2$ with $0\le L_1<L_2\le1$ we have $\beta_d(L)\ge4e^{L_1}e^{-\mu(e^{-L_2/d})}$, as $\mu$ is decreasing. Starting from $(0,1]$, we halve an interval as long as this lower bound is at most $2.0549$ for $d=8$, or at most $2.0190$ for $d=7$. The halving stops with $1735$ intervals for $d=8$ and $644$ for $d=7$; on every one of them this lower bound exceeds $2.0549$ (for $d=8$) or $2.0190$ (for $d=7$). This proves the two lower bounds.
+\end{remark}

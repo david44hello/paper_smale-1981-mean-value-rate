@@ -1,0 +1,91 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+\usepgfplotslibrary{fillbetween,groupplots}
+\definecolor{unknownK}{gray}{0.90}
+\definecolor{ruledBefore}{RGB}{236,170,166}
+\definecolor{ruledNow}{RGB}{194,44,40}
+\definecolor{holdsK}{RGB}{32,215,72}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{pdftitle={How fast Smale's mean value constants (1981) approach 4},pdfauthor={Dave Goel}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\dist}{\operatorname{dist}}
+\newif\ifshortpaper
+\shortpapertrue
+\newcommand{\paperversion}{v2}
+\newcommand{\paperdate}{December 20, 2026}
+\newcommand{\paperfirstdate}{November 12, 2026}
+
+\title{How fast Smale's mean value constants (1981) approach 4}
+\author{Dave Goel}
+
+\skip\footins=7pt plus 11pt minus 3pt
+\renewcommand{\floatpagefraction}{0.65}
+\usepackage{enumitem}
+\usepackage{xurl}
+\urlstyle{same}
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\enlargethispage{26pt}
+\vspace{-18pt}
+
+\begin{center}
+\footnotesize \href{https://doi.org/10.5281/zenodo.24288567}{First version: \paperfirstdate.}\footnotemark[1]\quad This version: \paperdate.
+\end{center}
+\vspace{-6pt}
+
+\begin{abstract}
+For a complex polynomial $p$ of degree $d\ge 2$ with $p(0)=0$ and $p'(0)\ne 0$, let $S(p)$ be the minimum of $|p(c)/(c\,p'(0))|$ over the critical points $c$ of $p$, and let $K(d)$ be the supremum of $S(p)$ over all such $p$ of degree $d$. In 1981 Smale proved that $K(d)\le 4$ for every $d$. It is known that $K(d)<4$ for every $d$, and the author recently proved that $K(d)\to4$ as $d\to\infty$. We prove that $K(d)\le G(d)$ for every $d\ge2$, where $G(d):=\inf_{0<y<1}(4/y)\,e^{-\mu(y^{1/d})}$ and $\mu$ is the Gr\"otzsch ring function. We show that $(4-G(d))\log d\to2\pi^2$ as $d\to\infty$, and deduce the closed-form bound $K(d)\le G(d)<4-4/\log d$ for every $d\ge8$; for large $d$ the best earlier upper bound was $K(d)<4-2.263/\sqrt d$, due to Crane. In a companion paper, the author shows that the true order of $4-K(d)$ is $(\log d)^{-1/2}$, up to a factor $\sqrt{\log\log\log d}$.\footnotemark[2] These results are verified in Lean.\footnotemark[3]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (all times UTC; \href{https://github.com/david44hello/paper_smale-1981-mean-value-rate/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-11-27, 13:26 UTC} --- v1.00 / first public Zenodo release (first version dated November 12, 2026; Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.24288567}{doi:10.5281/zenodo.24288567} (latest at \href{https://doi.org/10.5281/zenodo.24288566}{doi:10.5281/zenodo.24288566}; revisions v1.10--v1.30; Lean~4 formalization at GitHub tag \texttt{v1.00}).
+\item \textbf{2026-12-03, 01:40 UTC} --- v1.40 focused edition (Zenodo \href{https://doi.org/10.5281/zenodo.24766237}{doi:10.5281/zenodo.24766237}).
+\item \textbf{2026-12-20, 19:46 UTC} --- v2 (this version; Zenodo draft reserved; Lean wording standardized, mathematics and Lean source unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25461700}{doi:10.5281/zenodo.25461700} and GitHub \url{https://github.com/david44hello/paper_smale-1981-mean-value-rate/tree/v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright Expanded version, with further results~\cite{Gexpanded}: \url{https://hexagonmath.org/2611.01215}}
+\footnotetext[3]{\raggedright These results are verified in Lean 4 given the stated hypotheses described next, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000013&version=1} for the two upper bounds, the limit and upper estimate for the scaled gap, and the majorant bounds. Lean source: \url{https://github.com/david44hello/paper_smale-1981-mean-value-rate/tree/v1.00/lean} Details: Theorem~1.1 and Corollary~1.2 use Betsakos's theorem, NIST DLMF~19.9.5, Jordan--Schoenflies and the capacity bound by the leading coefficient. Proposition~3.4 on the gap for the optimized bound needs only the DLMF inequality. The majorant bounds, including Table~3, need none of these inputs. The companion paper's rate is outside this verification.}
+\setcounter{footnote}{3}
+
+\input{sections/sec1_short_introduction}
+
+\input{sections/sec2_tools}
+
+\input{sections/sec3_upper_bounds}
+
+\section{Discussion}\label{sec:discussion}
+
+Before this paper the best upper bound for $K(d)$ at large degree was Crane's $K(d)<4-2.263/\sqrt d$ \cite{Crane2007}. Theorem~\ref{thm:upper} and Corollary~\ref{cor:log} establish $K(d)\le G(d)<4-4/\log d$ (replacing that $1/\sqrt d$ gap below $4$ by at least $4/\log d$), improving at every degree $d\ge8$ on each of the five earlier upper bounds cited in Section~1 and on Crane's numerical bounds at nine degrees (Remark~\ref{rem:earlier}). Several natural questions remain open.
+
+\textbf{Open Problem 4.1 (Exact order of $4-K(d)$).} The companion paper \cite[Theorems~1.3 and~1.4]{Gexpanded} shows that $4-K(d)$ is of order $1/\sqrt{\log d}$ up to constant factors and a factor $\sqrt{\log\log\log d}$ for very large~$d$. Can the factor $\sqrt{\log\log\log d}$ be removed, and does $(4-K(d))\sqrt{\log d}$ have a limit as $d\to\infty$?
+
+\textbf{Open Problem 4.2 (Moderate degrees).} Theorem~\ref{thm:upper} ($K(d)\le G(d)$) and Corollary~\ref{cor:log} give the strongest upper bounds of this paper and its companion for $8\le d\le e^{36{,}363}$, where the gaps that they leave below $4$ have order $1/\log d$ (Proposition~\ref{prop:limit}), and $G(d)$ remains stronger for still larger $d$. How large is $4-K(d)$ for moderate degrees, say $8\le d\le10^{6}$?
+
+\textbf{Open Problem 4.3 (Smallest degree where Smale's conjecture fails).} In full strength Smale's conjecture asks whether $K(d)=(d-1)/d$; this holds for $d\le4$ \cite{DubininSugawa2009}, while $K(d)>1$ holds at degree $29{,}984$ \cite{AdamczewskiColbrook}. What is the least degree~$d$ with $K(d)>(d-1)/d$?
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+
+\input{sections/references_060}
+
+\end{document}
