@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-22 15:48:39 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `77335902dfc0573cff58b21590cd065eb4a3577fa1f8d5d9dcecf2a214ef8586`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-22 15:48:33 UTC** (signed by DigiCert, serial `0x1D6FC1C6293F8BD2C1BC27DCCFA1DE7D`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-22 15:48 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981196 at 2026-12-22 17:27:13 UTC** (block hash `000000000000000000005388b0b7aa055f1e1d7771b21cf3a78ce4e7e1020954`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `77335902dfc0573cff58b21590cd065eb4a3577fa1f8d5d9dcecf2a214ef8586`) at **`2026-12-22 15:48:33 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `Goel_How_fast_Smale_mean_value_constants_1981_approach_4_v3.pdf.tsr` certifies `Goel_How_fast_Smale_mean_value_constants_1981_approach_4_v3.pdf` (SHA-256 `96caf7f3c78f85aae0551c3d0a2ecd12f8166ca969dc46a91592dfc27c6f5a44`) at **`2026-12-22 15:48:33 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `77335902dfc0573cff58b21590cd065eb4a3577fa1f8d5d9dcecf2a214ef8586`) — **Pending Bitcoin confirmation — submitted 2026-12-22 15:48 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `Goel_How_fast_Smale_mean_value_constants_1981_approach_4_v3.pdf.ots` certifies `Goel_How_fast_Smale_mean_value_constants_1981_approach_4_v3.pdf` (SHA-256 `96caf7f3c78f85aae0551c3d0a2ecd12f8166ca969dc46a91592dfc27c6f5a44`) — **Pending Bitcoin confirmation — submitted 2026-12-22 15:48 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `77335902dfc0573cff58b21590cd065eb4a3577fa1f8d5d9dcecf2a214ef8586`) — **Confirmed in Bitcoin block #981196 at `2026-12-22 17:27:13 UTC`** (block `000000000000000000005388b0b7aa055f1e1d7771b21cf3a78ce4e7e1020954`).
+- **OpenTimestamps (`.ots`):** `Goel_How_fast_Smale_mean_value_constants_1981_approach_4_v3.pdf.ots` certifies `Goel_How_fast_Smale_mean_value_constants_1981_approach_4_v3.pdf` (SHA-256 `96caf7f3c78f85aae0551c3d0a2ecd12f8166ca969dc46a91592dfc27c6f5a44`) — **Confirmed in Bitcoin block #981196 at `2026-12-22 17:27:13 UTC`** (block `000000000000000000005388b0b7aa055f1e1d7771b21cf3a78ce4e7e1020954`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25532907
