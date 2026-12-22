@@ -1,0 +1,95 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+\usepgfplotslibrary{fillbetween,groupplots}
+\definecolor{unknownK}{gray}{0.90}
+\definecolor{ruledBefore}{RGB}{236,170,166}
+\definecolor{ruledNow}{RGB}{194,44,40}
+\definecolor{holdsK}{RGB}{32,215,72}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{pdftitle={How fast Smale's mean value constants (1981) approach 4},pdfauthor={Dave Goel}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\dist}{\operatorname{dist}}
+\newif\ifshortpaper
+\shortpapertrue
+\newcommand{\paperversion}{v2}
+\newcommand{\paperdate}{December 20, 2026}
+\newcommand{\paperfirstdate}{November 12, 2026}
+
+\title{How fast Smale's mean value constants (1981) approach 4}
+\author{Dave Goel}
+
+\skip\footins=7pt plus 11pt minus 3pt
+\renewcommand{\floatpagefraction}{0.65}
+\usepackage{enumitem}
+\usepackage{xurl}
+\urlstyle{same}
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\enlargethispage{26pt}
+\vspace{-18pt}
+
+\begin{center}
+\small \href{https://doi.org/10.5281/zenodo.24288567}{November 27, 2026, 13:26 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/PBCNZ.GDTTW}{mathpreprints.org/PBCNZ.GDTTW}
+\end{center}
+\vspace{-6pt}
+
+\begin{abstract}
+For a complex polynomial $p$ of degree $d\ge 2$ with $p(0)=0$ and $p'(0)\ne 0$, let $S(p)$ be the minimum of $|p(c)/(c\,p'(0))|$ over the critical points $c$ of $p$, and let $K(d)$ be the supremum of $S(p)$ over all such $p$ of degree $d$. In 1981 Smale proved that $K(d)\le 4$ for every $d$. It is known that $K(d)<4$ for every $d$, and the author recently proved that $K(d)\to4$ as $d\to\infty$. We prove that $K(d)\le G(d)$ for every $d\ge2$, where $G(d):=\inf_{0<y<1}(4/y)\,e^{-\mu(y^{1/d})}$ and $\mu$ is the Gr\"otzsch ring function. We show that $(4-G(d))\log d\to2\pi^2$ as $d\to\infty$, and deduce the closed-form bound $K(d)\le G(d)<4-4/\log d$ for every $d\ge8$; for large $d$ the best earlier upper bound was $K(d)<4-2.263/\sqrt d$, due to Crane. In a companion paper, the author shows that the true order of $4-K(d)$ is $(\log d)^{-1/2}$, up to a factor $\sqrt{\log\log\log d}$.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_smale-1981-mean-value-rate/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-11-27, 13:26 UTC} --- v1.00: \href{https://doi.org/10.5281/zenodo.24288567}{doi:10.5281/zenodo.24288567} (latest \href{https://doi.org/10.5281/zenodo.24288566}{24288566}) $\cdot$ \href{https://github.com/david44hello/paper_smale-1981-mean-value-rate/tree/v1.00}{GitHub v1.00}
+\item \textbf{2026-11-27, 23:25 UTC} --- v1.10: \href{https://doi.org/10.5281/zenodo.24612852}{doi:10.5281/zenodo.24612852}
+\item \textbf{2026-11-28, 00:40 UTC} --- v1.20: \href{https://doi.org/10.5281/zenodo.24614447}{doi:10.5281/zenodo.24614447} $\cdot$ \href{https://hexagonmath.org/2611.01216}{Hexagon 2611.01216}
+\item \textbf{2026-12-02, 22:35 UTC} --- v1.30: \href{https://doi.org/10.5281/zenodo.24763153}{doi:10.5281/zenodo.24763153}
+\item \textbf{2026-12-03, 01:40 UTC} --- v1.40: \href{https://doi.org/10.5281/zenodo.24766237}{doi:10.5281/zenodo.24766237}
+\item \textbf{2026-12-20, 20:05 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25461700}{doi:10.5281/zenodo.25461700} $\cdot$ \href{https://github.com/david44hello/paper_smale-1981-mean-value-rate/tree/v2}{GitHub v2}
+\item \textbf{2026-12-22, 15:37 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25532907}{doi:10.5281/zenodo.25532907} $\cdot$ \href{https://github.com/david44hello/paper_smale-1981-mean-value-rate/tree/v3}{GitHub v3}
+\end{itemize}
+Expanded version, with further results~\cite{Gexpanded}: \url{https://hexagonmath.org/2611.01215}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_smale-1981-mean-value-rate/tree/v1.00/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-11-29-000013} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000013&version=1} registers 5 selected statements, for Theorem 1.1, the elementary upper bound of Corollary 1.2, Table 3, and the limit and the upper bound of Proposition 3.4, on tag \url{https://github.com/david44hello/paper_smale-1981-mean-value-rate/tree/v1.01/lean} ). 160 of 257 checked statements are proved unconditionally (including $M(d)\le4-4/\log d$ for every $d\ge8$, with Table~3, from the proof of Corollary~1.2), and 97 (including Theorem~1.1, Corollary~1.2, and Proposition~3.4) are proved using 5 explicitly declared cited axioms (NIST DLMF 19.9.5 for all three, Betsakos's theorem for Theorem~1.1 and Corollary~1.2, DLMF 19.8.5 mainly for Table~2 and Remark~3.5, and two statements of Jatar and Ng that no result of this paper uses, not formalized in Lean) and two cited facts passed as theorem inputs (the Jordan--Schoenflies theorem and the capacity bound by the leading coefficient, for Theorem~1.1 and Corollary~1.2, not formalized in Lean). 6 of these 97 statements only restate a cited input. The rate in the companion paper is not formalized in Lean.}
+\setcounter{footnote}{2}
+
+\input{sections/sec1_short_introduction}
+
+\input{sections/sec2_tools}
+
+\input{sections/sec3_upper_bounds}
+
+\section{Discussion}\label{sec:discussion}
+
+Before this paper the best upper bound for $K(d)$ at large degree was Crane's $K(d)<4-2.263/\sqrt d$ \cite{Crane2007}. Theorem~\ref{thm:upper} and Corollary~\ref{cor:log} establish $K(d)\le G(d)<4-4/\log d$ (replacing that $1/\sqrt d$ gap below $4$ by at least $4/\log d$), improving at every degree $d\ge8$ on each of the five earlier upper bounds cited in Section~1 and on Crane's numerical bounds at nine degrees (Remark~\ref{rem:earlier}). Several natural questions remain open.
+
+\textbf{Open Problem 4.1 (Exact order of $4-K(d)$).} The companion paper \cite[Theorems~1.3 and~1.4]{Gexpanded} shows that $4-K(d)$ is of order $1/\sqrt{\log d}$ up to constant factors and a factor $\sqrt{\log\log\log d}$ for very large~$d$. Can the factor $\sqrt{\log\log\log d}$ be removed, and does $(4-K(d))\sqrt{\log d}$ have a limit as $d\to\infty$?
+
+\textbf{Open Problem 4.2 (Moderate degrees).} Theorem~\ref{thm:upper} ($K(d)\le G(d)$) and Corollary~\ref{cor:log} give the strongest upper bounds of this paper and its companion for $8\le d\le e^{36{,}363}$, where the gaps that they leave below $4$ have order $1/\log d$ (Proposition~\ref{prop:limit}), and $G(d)$ remains stronger for still larger $d$. How large is $4-K(d)$ for moderate degrees, say $8\le d\le10^{6}$?
+
+\textbf{Open Problem 4.3 (Smallest degree where Smale's conjecture fails).} In full strength Smale's conjecture asks whether $K(d)=(d-1)/d$; this holds for $d\le4$ \cite{DubininSugawa2009}, while $K(d)>1$ holds at degree $29{,}984$ \cite{AdamczewskiColbrook}. What is the least degree~$d$ with $K(d)>(d-1)/d$?
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+
+\input{sections/references_060}
+
+\end{document}
