@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-23 02:27:16 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 900f94c452b6b988a897b2fab415423931d231b02a09a6b66725a4727665a50a
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-23 02:27:10 UTC (signed by DigiCert, serial 0xC65FB9A39FBC3856A0501DC26557F617; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-23 02:27 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981263 at 2026-12-23 02:36:44 UTC (block hash 000000000000000000020f68411ecfa154186562c617ce69ddf668625cb2da2a; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 900f94c452b6b988a897b2fab415423931d231b02a09a6b66725a4727665a50a) at 2026-12-23 02:27:10 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): Goel_How_fast_Smale_mean_value_constants_1981_approach_4_v4_frozen.pdf.tsr certifies Goel_How_fast_Smale_mean_value_constants_1981_approach_4_v4_frozen.pdf (SHA-256 d2e644b2f7b883f87f74b42d49a9f54553d05f70644feb592990d13909a2f198) at 2026-12-23 02:27:10 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 900f94c452b6b988a897b2fab415423931d231b02a09a6b66725a4727665a50a) — Pending Bitcoin confirmation — submitted 2026-12-23 02:27 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): Goel_How_fast_Smale_mean_value_constants_1981_approach_4_v4_frozen.pdf.ots certifies Goel_How_fast_Smale_mean_value_constants_1981_approach_4_v4_frozen.pdf (SHA-256 d2e644b2f7b883f87f74b42d49a9f54553d05f70644feb592990d13909a2f198) — Pending Bitcoin confirmation — submitted 2026-12-23 02:27 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 900f94c452b6b988a897b2fab415423931d231b02a09a6b66725a4727665a50a) — Confirmed in Bitcoin block #981263 at 2026-12-23 02:36:44 UTC (block 000000000000000000020f68411ecfa154186562c617ce69ddf668625cb2da2a).
+- OpenTimestamps (.ots): Goel_How_fast_Smale_mean_value_constants_1981_approach_4_v4_frozen.pdf.ots certifies Goel_How_fast_Smale_mean_value_constants_1981_approach_4_v4_frozen.pdf (SHA-256 d2e644b2f7b883f87f74b42d49a9f54553d05f70644feb592990d13909a2f198) — Confirmed in Bitcoin block #981263 at 2026-12-23 02:36:44 UTC (block 000000000000000000020f68411ecfa154186562c617ce69ddf668625cb2da2a).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
