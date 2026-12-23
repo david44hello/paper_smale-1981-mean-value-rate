@@ -1,9 +1,10 @@
 # How fast Smale's mean value constants (1981) approach 4
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** v3  
+**Version:** v4  
 **Permanent record:** https://mathpreprints.org/PBCNZ.GDTTW  
 **Preprint (Zenodo, latest version):** [https://doi.org/10.5281/zenodo.24288566](https://doi.org/10.5281/zenodo.24288566)  
+**Preprint (Zenodo, v4):** [https://doi.org/10.5281/zenodo.25549380](https://doi.org/10.5281/zenodo.25549380)  
 **Preprint (Zenodo, v3):** [https://doi.org/10.5281/zenodo.25532907](https://doi.org/10.5281/zenodo.25532907)  
 **Preprint (Zenodo, v2):** [https://doi.org/10.5281/zenodo.25461700](https://doi.org/10.5281/zenodo.25461700)  
 **Preprint (Zenodo, v1.40):** [https://doi.org/10.5281/zenodo.24766237](https://doi.org/10.5281/zenodo.24766237) · **v1.00:** [https://doi.org/10.5281/zenodo.24288567](https://doi.org/10.5281/zenodo.24288567)  
@@ -22,8 +23,8 @@ Lean 4 source: https://github.com/david44hello/paper_smale-1981-mean-value-rate/
 
 ## Contents
 
-- `paper/Goel_How_fast_Smale_mean_value_constants_1981_approach_4_v3.pdf` — Focused preprint (v3, 14 pages).
-- `paper/tex/` — Self-contained LaTeX source (`Goel_How_fast_Smale_mean_value_constants_1981_approach_4_v3.tex`, `sections/`, and `figures/`).
+- `paper/Goel_How_fast_Smale_mean_value_constants_1981_approach_4_v4.pdf` — Focused preprint (v4, 14 pages).
+- `paper/tex/` — Self-contained LaTeX source (`Goel_How_fast_Smale_mean_value_constants_1981_approach_4_v4.tex`, `sections/`, and `figures/`).
 - `paper/expanded/` — Expanded version (v2, 49 pages): `Goel_Expanded_Version_How_fast_Smale_mean_value_constants_1981_approach_4_v2.pdf` and `Goel_Expanded_Version_How_fast_Smale_mean_value_constants_1981_approach_4_v2.tex`. The Lean statements cover its Section 3, not Sections 4 and 5.
 - `lean/` — Lean 4 formalization with explicit mathematical hypotheses where indicated (unchanged from tag `v1.01`; tag `v1.00` holds the 257-target standalone snapshot). See `lean/README.md` for details and verification instructions.
 - `comparator/` — Independent Lean challenge statements and comparator setup checking `lean/` (unchanged from tag `v1.01`).
