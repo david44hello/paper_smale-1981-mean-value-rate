@@ -8,7 +8,7 @@
 **Preprint (Zenodo, v3):** [https://doi.org/10.5281/zenodo.25532907](https://doi.org/10.5281/zenodo.25532907)  
 **Preprint (Zenodo, v2):** [https://doi.org/10.5281/zenodo.25461700](https://doi.org/10.5281/zenodo.25461700)  
 **Preprint (Zenodo, v1.40):** [https://doi.org/10.5281/zenodo.24766237](https://doi.org/10.5281/zenodo.24766237) · **v1.00:** [https://doi.org/10.5281/zenodo.24288567](https://doi.org/10.5281/zenodo.24288567)  
-**Expanded version (with further results), v2:** [https://hexagonmath.org/2611.01215](https://hexagonmath.org/2611.01215) · [https://mathpreprints.org/FCFFB.QAYBC](https://mathpreprints.org/FCFFB.QAYBC) · [https://doi.org/10.5281/zenodo.25542766](https://doi.org/10.5281/zenodo.25542766)  
+**Expanded version (with further results), v3:** [https://hexagonmath.org/2611.01215](https://hexagonmath.org/2611.01215) · [https://mathpreprints.org/FCFFB.QAYBC](https://mathpreprints.org/FCFFB.QAYBC) · [https://doi.org/10.5281/zenodo.25549696](https://doi.org/10.5281/zenodo.25549696)  
 **Lean 4 Formalization (tag `v1.00`):** [https://github.com/david44hello/paper_smale-1981-mean-value-rate/tree/v1.00/lean](https://github.com/david44hello/paper_smale-1981-mean-value-rate/tree/v1.00/lean)  
 **Palomar Registration (5 selected results on tag `v1.01`):** [https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000013&version=1](https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000013&version=1)  
 **Cryptographic Timestamps:** [https://github.com/david44hello/paper_smale-1981-mean-value-rate/tree/main/timestamps](https://github.com/david44hello/paper_smale-1981-mean-value-rate/tree/main/timestamps)
@@ -25,7 +25,7 @@ Lean 4 source: https://github.com/david44hello/paper_smale-1981-mean-value-rate/
 
 - `paper/Goel_How_fast_Smale_mean_value_constants_1981_approach_4_v4.pdf` — Focused preprint (v4, 14 pages).
 - `paper/tex/` — Self-contained LaTeX source (`Goel_How_fast_Smale_mean_value_constants_1981_approach_4_v4.tex`, `sections/`, and `figures/`).
-- `paper/expanded/` — Expanded version (v2, 49 pages): `Goel_Expanded_Version_How_fast_Smale_mean_value_constants_1981_approach_4_v2.pdf` and `Goel_Expanded_Version_How_fast_Smale_mean_value_constants_1981_approach_4_v2.tex`. The Lean statements cover its Section 3, not Sections 4 and 5.
+- `paper/expanded/` — Expanded version (v3, 49 pages): `Goel_Expanded_Version_How_fast_Smale_mean_value_constants_1981_approach_4_v3.pdf` and `Goel_Expanded_Version_How_fast_Smale_mean_value_constants_1981_approach_4_v3.tex`. The Lean statements cover its Section 3, not Sections 4 and 5.
 - `lean/` — Lean 4 formalization with explicit mathematical hypotheses where indicated (unchanged from tag `v1.01`; tag `v1.00` holds the 257-target standalone snapshot). See `lean/README.md` for details and verification instructions.
 - `comparator/` — Independent Lean challenge statements and comparator setup checking `lean/` (unchanged from tag `v1.01`).
 - `SHA256SUMS` — SHA-256 checksums of all release files on this commit.
